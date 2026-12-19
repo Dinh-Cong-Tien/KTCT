@@ -314,7 +314,7 @@ THEORY.ch3 = `
 
 <h3 id="c3-lnbq">3.3.1.4. Lợi nhuận bình quân và giá cả sản xuất</h3>
 <p>Do <b>cạnh tranh giữa các ngành</b> (tư bản tự do di chuyển từ ngành p' thấp sang ngành p' cao) → p' các ngành dần bằng nhau → hình thành <b>tỷ suất lợi nhuận bình quân</b>.</p>
-<p class="f big center"><span class="ob">p'</span> = Σm / Σ(c + v) × 100% &nbsp;·&nbsp; <span class="ob">p</span> = <span class="ob">p'</span> × k</p>
+<p class="f big center"><span class="ob">p'</span> = Σm / Σ(c + v) × 100% &nbsp;·&nbsp; <span class="ob">p</span> = <span class="ob">p'</span> × K</p>
 <p><b>Lợi nhuận bình quân</b>: số lợi nhuận bằng nhau của những tư bản bằng nhau đầu tư vào các ngành khác nhau. Khi đó giá trị hàng hóa chuyển hóa thành <b>giá cả sản xuất</b>: <span class="f">Giá cả sản xuất = k + <span class="ob">p</span></span>. Quy luật giá trị lúc này biểu hiện thành <b>quy luật giá cả sản xuất</b>.</p>
 
 <h3 id="c3-lntn">3.3.1.5. Lợi nhuận thương nghiệp</h3>

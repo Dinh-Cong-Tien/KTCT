@@ -321,7 +321,7 @@ window.FC = [
 [2,"Lượng tiền cần thiết","M = P·Q / V; đầy đủ: M = [PQ − (G1 + G2) + G3] / V"],
 [2,"Cạnh tranh nội bộ ngành vs giữa các ngành","Nội bộ ngành → giá trị thị trường · Giữa các ngành → tỷ suất lợi nhuận bình quân"],
 [2,"3 khuyết tật KTTT","Rủi ro khủng hoảng · Cạn kiệt tài nguyên, suy thoái môi trường · Phân hóa sâu sắc"],
-[3,"Công thức chung của tư bản","T – H – T' (T' = T + m); mục đích là giá trị tăng thêm; không có giới hạn"],
+[3,"Công thức chung của tư bản","T – H – T' (T' = T + ΔT, ΔT = m > 0); mục đích là giá trị tăng thêm; không có giới hạn"],
 [3,"Mâu thuẫn công thức chung","m không sinh ra trong lưu thông nhưng cũng không ở ngoài lưu thông → chìa khóa: hàng hóa SLĐ"],
 [3,"2 điều kiện SLĐ thành hàng hóa","Tự do về thân thể · Không có đủ TLSX"],
 [3,"Giá trị hàng hóa SLĐ","TLSH tái SX SLĐ + phí đào tạo + TLSH nuôi con; có yếu tố tinh thần, lịch sử"],
