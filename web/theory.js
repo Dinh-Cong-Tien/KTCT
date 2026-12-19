@@ -115,7 +115,7 @@ THEORY.ch2 = `
 <li><b>Chứng khoán, chứng quyền, giấy tờ có giá</b>: có đặc trưng như hàng hóa, mang lại thu nhập → hình thành thị trường hàng hóa <b>phái sinh</b>.</li></ul>
 
 <h3 id="c2-tt">2.2.1. Thị trường: khái niệm, phân loại, vai trò</h3>
-<p><b>Nghĩa hẹp</b>: thị trường là nơi diễn ra hành vi trao đổi, mua bán hàng hóa. <b>Nghĩa rộng</b>: thị trường là <b>tổng hòa những quan hệ kinh tế</b> trong đó nhu cầu của các chủ thể được đáp ứng thông qua trao đổi, mua bán với sự xác định giá cả và số lượng hàng hóa, dịch vụ tương ứng với trình độ phát triển nhất định của sản xuất xã hội.</p>
+<ul class="pts"><li><b>Nghĩa hẹp</b>: thị trường là nơi diễn ra hành vi trao đổi, mua bán hàng hóa</li><li><b>Nghĩa rộng</b>: thị trường là <b>tổng hòa những quan hệ kinh tế</b> trong đó nhu cầu của các chủ thể được đáp ứng thông qua trao đổi, mua bán với sự xác định giá cả và số lượng hàng hóa, dịch vụ tương ứng với trình độ phát triển nhất định của sản xuất xã hội</li></ul>
 <table class="stack"><thead><tr><th>Căn cứ phân loại</th><th>Các loại thị trường</th></tr></thead><tbody>
 <tr><td>Đối tượng trao đổi</td><td>Thị trường hàng hóa, thị trường dịch vụ</td></tr>
 <tr><td>Phạm vi</td><td>Thị trường trong nước, thị trường thế giới</td></tr>
@@ -233,7 +233,7 @@ THEORY.ch3 = `
 <h3 id="c3-tc">3.1.1.5. Tiền công</h3>
 <p><b>Tiền công là giá cả của hàng hóa sức lao động</b>. Đó là bộ phận của giá trị mới do chính người lao động tạo ra, nhưng lại thường bị hiểu là do người mua sức lao động trả → <b>che đậy bản chất bóc lột</b> (tưởng là giá cả của lao động).</p>
 <ul><li><b>Hình thức</b>: tiền công <b>theo thời gian</b> và tiền công <b>theo sản phẩm</b>.</li>
-<li><b>Tiền công danh nghĩa</b>: số tiền người lao động nhận được. <b>Tiền công thực tế</b>: số hàng hóa, dịch vụ mua được bằng tiền công danh nghĩa.</li></ul>
+<li><b>Tiền công danh nghĩa</b>: số tiền người lao động nhận được.</li><li><b>Tiền công thực tế</b>: số hàng hóa, dịch vụ mua được bằng tiền công danh nghĩa.</li></ul>
 
 <h3 id="c3-thcc">3.1.1.6. Tuần hoàn và chu chuyển của tư bản</h3>
 <p><b>Tuần hoàn tư bản</b>: sự vận động của tư bản lần lượt trải qua <b>3 giai đoạn</b>, mang <b>3 hình thái</b>, thực hiện <b>3 chức năng</b> rồi quay về hình thái ban đầu cùng với m:</p>
@@ -283,7 +283,7 @@ THEORY.ch3 = `
 <p>Hai phương pháp được nhà tư bản <b>kết hợp</b>. Dưới CNTB, máy móc không làm nhẹ lao động mà cường độ lao động tăng lên dưới hình thức mới: căng thẳng thần kinh thay cho cơ bắp.</p>
 
 <h3 id="c3-tl">3.2. Tích lũy tư bản</h3>
-<p><b>Tái sản xuất</b>: quá trình sản xuất lặp đi lặp lại. <b>Giản đơn</b>: lặp lại với <b>quy mô như cũ</b> (toàn bộ m tiêu dùng hết). <b>Mở rộng</b>: lặp lại với <b>quy mô lớn hơn</b> (một phần m được tích lũy).</p>
+<p><b>Tái sản xuất</b>: quá trình sản xuất lặp đi lặp lại.</p><ul class="pts"><li><b>Giản đơn</b>: lặp lại với <b>quy mô như cũ</b> (toàn bộ m tiêu dùng hết)</li><li><b>Mở rộng</b>: lặp lại với <b>quy mô lớn hơn</b> (một phần m được tích lũy)</li></ul>
 <div class="box key"><b>Bản chất của tích lũy tư bản</b>Là <b>tư bản hóa giá trị thặng dư</b> — biến một phần m thành tư bản phụ thêm. Nguồn gốc duy nhất của tích lũy là <b>giá trị thặng dư</b>.</div>
 <h4>4 nhân tố ảnh hưởng quy mô tích lũy</h4>
 <ol><li>Trình độ khai thác sức lao động (tăng m').</li><li>Năng suất lao động xã hội.</li><li>Sử dụng hiệu quả máy móc (chênh lệch giữa tư bản sử dụng và tư bản tiêu dùng).</li><li>Đại lượng tư bản ứng trước.</li></ol>
@@ -382,15 +382,15 @@ THEORY.ch5 = `
 <tr><td>Phân phối</td><td>Nhiều hình thức; <b>phân phối theo lao động, hiệu quả kinh tế và theo phúc lợi</b> phản ánh định hướng XHCN. Quan hệ phân phối do quan hệ sở hữu quyết định.</td></tr>
 <tr><td>Tăng trưởng – công bằng</td><td>Gắn tăng trưởng kinh tế với công bằng xã hội <b>ngay trong từng chính sách</b>, từng giai đoạn phát triển.</td></tr></tbody></table>
 <h3 id="c5-tc">5.2. Hoàn thiện thể chế</h3>
-<p><b>Thể chế</b>: quy tắc, luật pháp, bộ máy quản lý, cơ chế vận hành điều chỉnh hoạt động con người. <b>Thể chế kinh tế</b>: điều chỉnh hành vi các chủ thể kinh tế và quan hệ kinh tế.</p>
+<ul class="pts"><li><b>Thể chế</b>: quy tắc, luật pháp, bộ máy quản lý, cơ chế vận hành điều chỉnh hoạt động con người</li><li><b>Thể chế kinh tế</b>: điều chỉnh hành vi các chủ thể kinh tế và quan hệ kinh tế</li></ul>
 <p class="lh"><b>Lý do phải hoàn thiện</b> (thể chế còn):</p><ol class="pts"><li>Chưa đồng bộ</li><li>Chưa đầy đủ</li><li>Còn kém hiệu lực, hiệu quả, thiếu các yếu tố thị trường và loại thị trường</li></ol>
 <p class="lh"><b>Nội dung hoàn thiện</b>:</p><ul class="pts"><li>Về sở hữu và phát triển các thành phần kinh tế (thể chế hóa quyền tài sản, đất đai, tài nguyên, vốn nhà nước, sở hữu trí tuệ, hợp đồng, các loại hình doanh nghiệp)</li><li>Phát triển đồng bộ yếu tố thị trường và các loại thị trường</li><li>Gắn tăng trưởng với tiến bộ, công bằng xã hội và hội nhập quốc tế (đa phương hóa, đa dạng hóa)</li><li>Nâng cao năng lực hệ thống chính trị</li></ul>
 <h3 id="c5-li">5.3. Các quan hệ lợi ích kinh tế</h3>
-<p><b>Lợi ích kinh tế</b>: lợi ích vật chất thu được khi thực hiện hoạt động kinh tế. <b>Bản chất</b>: phản ánh mục đích và động cơ của các quan hệ giữa các chủ thể. <b>Biểu hiện</b>: chủ doanh nghiệp → lợi nhuận; người lao động → thu nhập (tiền công).</p>
-<p><b>Vai trò</b>: là <b>động lực trực tiếp</b> của các chủ thể và hoạt động kinh tế – xã hội; là cơ sở thúc đẩy các lợi ích khác.</p>
+<ul class="pts"><li><b>Khái niệm</b>: lợi ích kinh tế là lợi ích vật chất thu được khi thực hiện hoạt động kinh tế</li><li><b>Bản chất</b>: phản ánh mục đích và động cơ của các quan hệ giữa các chủ thể</li><li><b>Biểu hiện</b>:<ul><li>Chủ doanh nghiệp → <b>lợi nhuận</b></li><li>Người lao động → <b>thu nhập</b> (tiền công)</li></ul></li></ul>
+<p class="lh"><b>Vai trò</b>:</p><ul class="pts"><li>Là <b>động lực trực tiếp</b> của các chủ thể và hoạt động kinh tế – xã hội</li><li>Là cơ sở thúc đẩy sự phát triển các lợi ích khác</li></ul>
 <p>Quan hệ lợi ích kinh tế vừa <b>thống nhất</b> vừa <b>mâu thuẫn</b>.</p><p class="lh"><b>Nhân tố ảnh hưởng</b>:</p><ol class="pts"><li>Trình độ phát triển LLSX</li><li>Địa vị của chủ thể trong hệ thống QHSX</li><li>Chính sách phân phối thu nhập của nhà nước</li><li>Hội nhập kinh tế quốc tế</li></ol>
 <p class="lh"><b>4 quan hệ lợi ích cơ bản</b>:</p><ul class="pts"><li>Người lao động – người sử dụng lao động</li><li>Giữa những người sử dụng lao động</li><li>Giữa những người lao động</li><li>Lợi ích cá nhân – nhóm – xã hội</li></ul>
-<p><b>Phương thức thực hiện</b>: theo nguyên tắc thị trường; theo chính sách nhà nước và vai trò các tổ chức xã hội.</p>
+<p class="lh"><b>Phương thức thực hiện</b>:</p><ul class="pts"><li>Theo nguyên tắc thị trường</li><li>Theo chính sách nhà nước và vai trò các tổ chức xã hội</li></ul>
 <p class="lh"><b>Vai trò nhà nước</b>:</p><ul class="pts"><li>Bảo vệ lợi ích hợp pháp, tạo môi trường thuận lợi</li><li>Điều hòa lợi ích cá nhân – doanh nghiệp – xã hội</li><li>Kiểm soát, ngăn ngừa quan hệ lợi ích tiêu cực</li><li>Giải quyết mâu thuẫn (có sự tham gia của các bên, có nhân nhượng, <b>đặt lợi ích đất nước lên trên hết</b>)</li></ul>
 `;
 
