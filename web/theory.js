@@ -273,7 +273,7 @@ THEORY.ch3 = `
 <p class="chain">Muốn rút ngắn t → <b>hạ giá trị SLĐ</b> → <b>giảm giá trị tư liệu sinh hoạt</b> của công nhân → <b>tăng NSLĐ xã hội</b> trong các ngành sản xuất tư liệu sinh hoạt và các ngành sản xuất TLSX để sản xuất ra tư liệu sinh hoạt đó.</p>
 <h4>3. Giá trị thặng dư siêu ngạch</h4>
 <p>Phần giá trị thặng dư thu được do <b>áp dụng công nghệ mới sớm hơn</b> các doanh nghiệp khác, làm <b>giá trị cá biệt</b> của hàng hóa <b>thấp hơn giá trị thị trường</b>.</p>
-<p class="f center">m siêu ngạch = Giá trị xã hội − Giá trị cá biệt</p>
+<p class="f center">Điều kiện: Giá trị cá biệt &lt; Giá trị xã hội → nhà tư bản thu thêm phần m trội hơn (m siêu ngạch)</p>
 <table class="stack"><thead><tr><th></th><th>GTTD tương đối</th><th>GTTD siêu ngạch</th></tr></thead><tbody>
 <tr><td>Cơ sở</td><td>Tăng NSLĐ <b>xã hội</b></td><td>Tăng NSLĐ <b>cá biệt</b></td></tr>
 <tr><td>Ai thu</td><td><b>Toàn bộ</b> các nhà tư bản</td><td><b>Từng</b> nhà tư bản (đi đầu)</td></tr>
