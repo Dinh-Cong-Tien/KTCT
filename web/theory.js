@@ -29,7 +29,7 @@ THEORY.ch2 = `
 
 <h3 id="c2-hh">2.1.2. Hàng hóa và hai thuộc tính</h3>
 <p><b>Hàng hóa</b> là <b>sản phẩm của lao động</b>, có thể <b>thỏa mãn nhu cầu nào đó của con người</b> thông qua <b>trao đổi, mua bán</b>.</p>
-<div class="box tip"><b>Mẹo nhớ — 3 dấu hiệu của hàng hóa</b>① do <b>lao động</b> làm ra · ② có <b>ích</b> (thỏa mãn nhu cầu) · ③ qua <b>trao đổi, mua bán</b>. Không khí, nước suối tự nhiên ta dùng trực tiếp → không phải hàng hóa (thiếu ① và ③). Lúa nhà trồng để nhà ăn → không phải hàng hóa (thiếu ③).</div>
+<div class="box tip"><b>Mẹo nhớ — 3 dấu hiệu của hàng hóa</b><ol class="pts"><li>Do <b>lao động</b> làm ra</li><li>Có <b>ích</b> (thỏa mãn nhu cầu)</li><li>Qua <b>trao đổi, mua bán</b></li></ol><p>Ví dụ: không khí, nước suối tự nhiên ta dùng trực tiếp → không phải hàng hóa (thiếu dấu hiệu 1 và 3). Lúa nhà trồng để nhà ăn → không phải hàng hóa (thiếu dấu hiệu 3).</p></div>
 <p>Phân loại: <b>hữu hình</b> (lương thực, quần áo, TLSX…) và <b>vô hình</b> (dịch vụ vận tải, khám chữa bệnh…).</p>
 
 <h4>Thuộc tính 1: Giá trị sử dụng (GTSD)</h4>
@@ -75,7 +75,7 @@ THEORY.ch2 = `
 <h4>Nhân tố 1: Năng suất lao động (NSLĐ)</h4>
 <p>NSLĐ là <b>năng lực sản xuất</b> của người lao động, tính bằng <b>số sản phẩm trên một đơn vị thời gian</b> hoặc <b>thời gian hao phí để làm ra một đơn vị sản phẩm</b>.</p>
 <p>NSLĐ tăng → thời gian làm ra 1 sản phẩm giảm → <b>lượng giá trị 1 đơn vị hàng hóa giảm</b>. Lượng giá trị 1 đơn vị hàng hóa <b>tỷ lệ nghịch</b> với NSLĐ.</p>
-<p>Nhân tố ảnh hưởng đến NSLĐ: trình độ khéo léo của người lao động; mức độ phát triển của KH–CN và ứng dụng vào sản xuất; trình độ tổ chức quản lý; quy mô và hiệu suất của TLSX; điều kiện tự nhiên.</p>
+<p class="lh">Nhân tố ảnh hưởng đến NSLĐ:</p><ul class="pts"><li>Trình độ khéo léo của người lao động</li><li>Mức độ phát triển của KH–CN và ứng dụng vào sản xuất</li><li>Trình độ tổ chức quản lý</li><li>Quy mô và hiệu suất của TLSX</li><li>Điều kiện tự nhiên</li></ul>
 <h4>Cường độ lao động</h4>
 <p>Cường độ lao động là <b>mức độ khẩn trương, nặng nhọc, căng thẳng</b> của lao động trong một đơn vị thời gian. Tăng cường độ = tăng hao phí lao động trong 1 đơn vị thời gian → giống như <b>kéo dài thời gian lao động</b>.</p>
 <table class="stack"><thead><tr><th>Khi tăng</th><th>Số sản phẩm</th><th>Tổng giá trị</th><th>Giá trị 1 SP</th></tr></thead><tbody>
@@ -108,7 +108,7 @@ THEORY.ch2 = `
 <div class="box tip"><b>Mẹo nhớ 5 chức năng</b>"<b>Đo – Lưu – Cất – Trả – Thế giới</b>".</div>
 
 <h3 id="c2-dv">2.1.4. Dịch vụ và các quan hệ trao đổi đặc biệt</h3>
-<p><b>Dịch vụ là hàng hóa đặc biệt</b> vì: vô hình, không cầm nắm được; không tách rời nhà cung cấp; chất lượng không đồng nhất, khó xác định; không thể tích lũy, lưu trữ; tạo ra lợi ích nhưng <b>không bao gồm sở hữu</b>.</p>
+<p class="lh"><b>Dịch vụ là hàng hóa đặc biệt</b> vì:</p><ul class="pts"><li>Vô hình, không cầm nắm được</li><li>Không tách rời nhà cung cấp</li><li>Chất lượng không đồng nhất, khó xác định</li><li>Không thể tích lũy, lưu trữ</li><li>Tạo ra lợi ích nhưng <b>không bao gồm sở hữu</b></li></ul>
 <ul>
 <li><b>Quyền sử dụng đất</b>: thực chất mua bán <i>quyền sử dụng đất</i>, không phải mua bán đất. Có GTSD, có giá cả nhưng <b>không do hao phí lao động tạo ra</b> như hàng hóa thông thường. Giá cả chịu tác động của: giá trị của tiền, cung cầu, đầu cơ, khan hiếm, đô thị hóa, công nghiệp hóa, gia tăng dân số…</li>
 <li><b>Thương hiệu (danh tiếng)</b>: có thể mua bán, định giá; là kết quả của hao phí sức lao động của người (nhiều người) nắm giữ thương hiệu. Thương hiệu chỉ có giá cao khi dựa trên sản xuất hàng hóa, dịch vụ <b>thực</b>.</li>
@@ -135,8 +135,8 @@ THEORY.ch2 = `
 <li>Giá cả hình thành theo nguyên tắc thị trường; cạnh tranh vừa là môi trường vừa là động lực; động lực trực tiếp là <b>lợi nhuận</b> và lợi ích kinh tế – xã hội; nhà nước quản lý, khắc phục khuyết tật thị trường.</li>
 <li>Là <b>nền kinh tế mở</b>, thị trường trong nước gắn với thị trường quốc tế.</li></ol>
 <div class="grid2">
-<div class="box ok"><b>3 ưu thế</b>① Tạo động lực cho sự sáng tạo của các chủ thể. ② Phát huy tốt nhất tiềm năng của mọi chủ thể, vùng miền, lợi thế quốc gia. ③ Tạo ra phương thức thỏa mãn tối đa nhu cầu con người → thúc đẩy tiến bộ, văn minh.</div>
-<div class="box trap"><b>3 khuyết tật</b>① Luôn tiềm ẩn rủi ro <b>khủng hoảng</b>. ② Không tự khắc phục được xu hướng <b>cạn kiệt tài nguyên</b>, suy thoái môi trường tự nhiên, xã hội. ③ Không tự khắc phục được <b>phân hóa sâu sắc</b> trong xã hội.</div></div>
+<div class="box ok"><b>3 ưu thế</b><ol class="pts"><li>Tạo động lực cho sự sáng tạo của các chủ thể</li><li>Phát huy tốt nhất tiềm năng của mọi chủ thể, vùng miền, lợi thế quốc gia</li><li>Tạo ra phương thức thỏa mãn tối đa nhu cầu con người → thúc đẩy tiến bộ, văn minh</li></ol></div>
+<div class="box trap"><b>3 khuyết tật</b><ol class="pts"><li>Luôn tiềm ẩn rủi ro <b>khủng hoảng</b></li><li>Không tự khắc phục được xu hướng <b>cạn kiệt tài nguyên</b>, suy thoái môi trường tự nhiên, xã hội</li><li>Không tự khắc phục được <b>phân hóa sâu sắc</b> trong xã hội</li></ol></div></div>
 
 <h3 id="c2-qlgt">2.2.2.2. Quy luật giá trị</h3>
 <p><b>Nội dung (yêu cầu)</b>: sản xuất và trao đổi hàng hóa phải dựa trên cơ sở <b>hao phí lao động xã hội cần thiết</b>.</p>
@@ -161,8 +161,8 @@ THEORY.ch2 = `
 
 <h3 id="c2-qlltt">Quy luật lưu thông tiền tệ</h3>
 <p>Quy định <b>số lượng tiền cần thiết cho lưu thông</b> hàng hóa trong mỗi thời kỳ.</p>
-<p>Khi tiền chỉ làm phương tiện lưu thông: <span class="f big">M = P·Q / V</span> — M: lượng tiền cần thiết; P: mức giá; Q: khối lượng hàng hóa; V: số vòng quay trung bình của tiền.</p>
-<p>Khi tiền còn làm phương tiện thanh toán: <span class="f big">M = [P·Q − (G1 + G2) + G3] / V</span> — G1: tổng giá cả hàng bán chịu; G2: tổng giá cả khấu trừ cho nhau; G3: tổng giá cả đến kỳ thanh toán.</p>
+<p>Khi tiền chỉ làm phương tiện lưu thông: <span class="f big">M = P·Q / V</span></p><ul class="pts"><li>M: lượng tiền cần thiết</li><li>P: mức giá</li><li>Q: khối lượng hàng hóa</li><li>V: số vòng quay trung bình của tiền</li></ul>
+<p>Khi tiền còn làm phương tiện thanh toán: <span class="f big">M = [P·Q − (G1 + G2) + G3] / V</span></p><ul class="pts"><li>G1: tổng giá cả hàng bán chịu</li><li>G2: tổng giá cả khấu trừ cho nhau</li><li>G3: tổng giá cả đến kỳ thanh toán</li></ul>
 <div class="box key"><b>Ghi nhớ</b>Lượng tiền cần thiết <b>tỷ lệ thuận</b> với tổng giá cả hàng hóa (P·Q) và <b>tỷ lệ nghịch</b> với tốc độ lưu thông (V). Tiền giấy phát hành vượt quá lượng cần thiết → <b>lạm phát</b>.</div>
 
 <h3 id="c2-qlct">Quy luật cạnh tranh</h3>
@@ -173,8 +173,8 @@ THEORY.ch2 = `
 <tr><td>Biện pháp</td><td>Cải tiến kỹ thuật, tăng NSLĐ, hạ giá trị cá biệt</td><td>Tự do di chuyển vốn từ ngành này sang ngành khác</td></tr>
 <tr><td>Kết quả</td><td>Hình thành <b>giá trị thị trường</b> (giá trị xã hội)</td><td>Hình thành <b>tỷ suất lợi nhuận bình quân</b></td></tr></tbody></table>
 <p><b>Hình thức</b>: cạnh tranh <b>giá cả</b> (cải tiến kỹ thuật, giảm chi phí…) và cạnh tranh <b>phi giá</b> (quảng cáo, khuyến mãi…).</p>
-<div class="grid2"><div class="box ok"><b>Tích cực</b>Thúc đẩy phát triển LLSX; thúc đẩy phát triển kinh tế thị trường; là cơ chế điều chỉnh linh hoạt việc phân bổ nguồn lực; thúc đẩy năng lực thỏa mãn nhu cầu xã hội.</div>
-<div class="box trap"><b>Tiêu cực</b>(cạnh tranh không lành mạnh) Gây tổn hại môi trường kinh doanh; gây lãng phí nguồn lực xã hội; làm tổn hại phúc lợi xã hội.</div></div>
+<div class="grid2"><div class="box ok"><b>Tích cực</b><ul class="pts"><li>Thúc đẩy phát triển LLSX</li><li>Thúc đẩy phát triển kinh tế thị trường</li><li>Là cơ chế điều chỉnh linh hoạt việc phân bổ nguồn lực</li><li>Thúc đẩy năng lực thỏa mãn nhu cầu xã hội</li></ul></div>
+<div class="box trap"><b>Tiêu cực</b><p class="mini">(cạnh tranh không lành mạnh)</p><ul class="pts"><li>Gây tổn hại môi trường kinh doanh</li><li>Gây lãng phí nguồn lực xã hội</li><li>Làm tổn hại phúc lợi xã hội</li></ul></div></div>
 
 <h3 id="c2-chuthe">2.3. Vai trò các chủ thể tham gia thị trường</h3>
 <table class="stack"><thead><tr><th>Chủ thể</th><th>Vai trò chính</th></tr></thead><tbody>
@@ -250,7 +250,7 @@ THEORY.ch3 = `
 <div class="cross"><div class="h"></div><div class="h">c1 (nhà xưởng, máy móc)</div><div class="h">c2 (nguyên nhiên vật liệu)</div><div class="h">v (sức lao động)</div>
 <div class="h">Theo vai trò tạo m</div><div class="a">Bất biến (c)</div><div class="a">Bất biến (c)</div><div class="b">Khả biến (v)</div>
 <div class="h">Theo cách chu chuyển</div><div class="c">Cố định</div><div class="d">Lưu động</div><div class="d">Lưu động</div></div>
-<div class="box tip"><b>Công thức giải bài tập</b>TB cố định = c1 · TB lưu động = c2 + v · TB bất biến = c1 + c2 · TB khả biến = v. Tư bản ứng trước = c1 + c2 + v.</div>
+<div class="box tip"><b>Công thức giải bài tập</b><ul class="pts"><li>TB cố định = c1</li><li>TB lưu động = c2 + v</li><li>TB bất biến = c1 + c2</li><li>TB khả biến = v</li></ul><p>Tư bản ứng trước = c1 + c2 + v.</p></div>
 <div class="box trap"><b>Hay nhầm</b>Nguyên liệu (c2) là tư bản <b>bất biến</b> nhưng lại là tư bản <b>lưu động</b>. Sức lao động (v) vừa <b>khả biến</b> vừa <b>lưu động</b>. Hai cách chia có căn cứ khác nhau.</div>
 
 <h3 id="c3-bc">3.1.2. Bản chất của giá trị thặng dư: m' và M</h3>
@@ -310,7 +310,7 @@ THEORY.ch3 = `
 <tr><td>Về chất</td><td>Phản ánh <b>mức độ bóc lột</b> lao động làm thuê</td><td>Phản ánh <b>mức doanh lợi</b> của tư bản ứng trước</td></tr>
 <tr><td>Về lượng</td><td colspan="2"><b>m' &gt; p'</b> (vì c &gt; 0)</td></tr></tbody></table>
 <p>p' che giấu bản chất bóc lột, nhưng nói lên đầu tư vào đâu có lợi nhất, và là thước đo hiệu quả kinh doanh.</p>
-<p><b>4 nhân tố ảnh hưởng p'</b>: ① tỷ suất giá trị thặng dư (cùng chiều); ② cấu tạo hữu cơ c/v (c/v tăng → p' giảm); ③ tốc độ chu chuyển tư bản (càng nhanh → p' càng cao); ④ tiết kiệm tư bản bất biến (→ p' tăng).</p>
+<p class="lh"><b>4 nhân tố ảnh hưởng p'</b>:</p><ol class="pts"><li>Tỷ suất giá trị thặng dư (cùng chiều)</li><li>Cấu tạo hữu cơ c/v (c/v tăng → p' giảm)</li><li>Tốc độ chu chuyển tư bản (càng nhanh → p' càng cao)</li><li>Tiết kiệm tư bản bất biến (→ p' tăng)</li></ol>
 
 <h3 id="c3-lnbq">3.3.1.4. Lợi nhuận bình quân và giá cả sản xuất</h3>
 <p>Do <b>cạnh tranh giữa các ngành</b> (tư bản tự do di chuyển từ ngành p' thấp sang ngành p' cao) → p' các ngành dần bằng nhau → hình thành <b>tỷ suất lợi nhuận bình quân</b>.</p>
@@ -323,7 +323,7 @@ THEORY.ch3 = `
 <h3 id="c3-lt">3.3.2. Lợi tức</h3>
 <p><b>Tư bản cho vay</b>: tư bản tiền tệ mà người chủ nhường cho người khác sử dụng trong một thời gian để nhận số lời — gọi là <b>lợi tức (z)</b>. Công thức vận động: <span class="f">T – T'</span>.</p>
 <p><b>Lợi tức</b> là một phần của lợi nhuận bình quân mà người đi vay trả cho người cho vay. Tỷ suất lợi tức: <span class="f">z' = z / TB cho vay × 100%</span>, với <b>0 &lt; z' &lt; <span class="ob">p'</span></b>.</p>
-<p><b>Đặc điểm tư bản cho vay</b>: ① quyền sử dụng <b>tách khỏi</b> quyền sở hữu; ② là <b>hàng hóa đặc biệt</b> (người bán không mất quyền sở hữu, người mua chỉ được quyền sử dụng; giá cả do GTSD quyết định chứ không do giá trị); ③ là hình thái tư bản <b>phiến diện nhất</b> nhưng được <b>sùng bái nhất</b> (T – T' như tiền tự đẻ ra tiền).</p>
+<p class="lh"><b>Đặc điểm tư bản cho vay</b>:</p><ol class="pts"><li>Quyền sử dụng <b>tách khỏi</b> quyền sở hữu</li><li>Là <b>hàng hóa đặc biệt</b> (người bán không mất quyền sở hữu, người mua chỉ được quyền sử dụng; giá cả do GTSD quyết định chứ không do giá trị)</li><li>Là hình thái tư bản <b>phiến diện nhất</b> nhưng được <b>sùng bái nhất</b> (T – T' như tiền tự đẻ ra tiền)</li></ol>
 
 <h3 id="c3-dt">3.3.3. Địa tô tư bản chủ nghĩa</h3>
 <p><b>Địa tô (R)</b> là phần giá trị thặng dư <b>còn lại sau khi đã khấu trừ lợi nhuận bình quân</b> mà nhà tư bản kinh doanh nông nghiệp phải trả cho địa chủ (thực chất là phần <b>GTTD siêu ngạch</b> dôi ra ngoài lợi nhuận bình quân).</p>
@@ -333,7 +333,7 @@ THEORY.ch3 = `
 <tr><td>Địa tô tuyệt đối</td><td><b>Mọi</b> ruộng đất, kể cả xấu nhất</td><td>Độc quyền tư hữu ruộng đất + cấu tạo hữu cơ trong nông nghiệp thấp hơn công nghiệp → giá trị nông sản &gt; giá cả sản xuất chung</td></tr></tbody></table>
 <p><b>Giá cả ruộng đất</b> là địa tô tư bản hóa, phụ thuộc mức địa tô hằng năm và tỷ suất lợi tức gửi ngân hàng:</p>
 <p class="f big center">Giá đất = Địa tô / Tỷ suất lợi tức nhận gửi ngân hàng</p>
-<div class="box tip"><b>Mẹo nhớ</b>Tư bản công nghiệp → <b>lợi nhuận</b>; tư bản thương nghiệp → <b>lợi nhuận thương nghiệp</b>; tư bản cho vay → <b>lợi tức</b>; tư bản kinh doanh nông nghiệp trả cho địa chủ → <b>địa tô</b>. Tất cả đều là <b>hình thức biểu hiện của giá trị thặng dư</b>.</div>
+<div class="box tip"><b>Mẹo nhớ</b><ul class="pts"><li>Tư bản công nghiệp → <b>lợi nhuận</b></li><li>Tư bản thương nghiệp → <b>lợi nhuận thương nghiệp</b></li><li>Tư bản cho vay → <b>lợi tức</b></li><li>Tư bản kinh doanh nông nghiệp trả cho địa chủ → <b>địa tô</b></li></ul><p>Tất cả đều là <b>hình thức biểu hiện của giá trị thặng dư</b>.</p></div>
 `;
 
 THEORY.ch4 = `
@@ -341,11 +341,11 @@ THEORY.ch4 = `
 <p class="lead">Bản tóm tắt ý chính để làm trắc nghiệm.</p>
 <h3 id="c4-dq">4.1. Độc quyền và độc quyền nhà nước</h3>
 <p><b>Độc quyền</b>: sự <b>liên minh giữa các doanh nghiệp lớn</b>, có khả năng thâu tóm sản xuất và tiêu thụ một số hàng hóa, định ra <b>giá cả độc quyền</b>, nhằm thu <b>lợi nhuận độc quyền cao</b>.</p>
-<p><b>Nguyên nhân hình thành độc quyền</b>: ① sự phát triển của lực lượng sản xuất; ② cạnh tranh; ③ khủng hoảng và sự phát triển của hệ thống tín dụng.</p>
-<p><b>Độc quyền nhà nước</b>: nhà nước nắm vị thế độc quyền trên cơ sở duy trì sức mạnh của các tổ chức độc quyền ở các lĩnh vực then chốt. Nguyên nhân: ① tích tụ, tập trung càng cao đòi hỏi điều tiết từ một trung tâm; ② xuất hiện ngành mới vốn lớn, thu hồi chậm mà tư nhân không muốn đầu tư; ③ phân hóa giàu nghèo, mâu thuẫn giai cấp; ④ quốc tế hóa đời sống kinh tế vấp phải hàng rào quốc gia. <b>Bản chất</b>: phục vụ lợi ích của các tổ chức độc quyền tư nhân, duy trì CNTB.</p>
-<div class="grid2"><div class="box ok"><b>Tác động tích cực</b>Khả năng to lớn nghiên cứu, triển khai KH–KT; tăng NSLĐ, năng lực cạnh tranh; thúc đẩy kinh tế theo hướng sản xuất lớn hiện đại.</div>
-<div class="box trap"><b>Tác động tiêu cực</b>Cạnh tranh không hoàn hảo gây thiệt hại cho người tiêu dùng; có thể kìm hãm tiến bộ kỹ thuật; tăng phân hóa giàu nghèo.</div></div>
-<p><b>Cạnh tranh trong trạng thái độc quyền</b>: giữa tổ chức độc quyền với doanh nghiệp ngoài độc quyền; giữa các tổ chức độc quyền với nhau; trong nội bộ tổ chức độc quyền. → Độc quyền <b>không thủ tiêu</b> cạnh tranh mà làm cạnh tranh gay gắt hơn.</p>
+<p class="lh"><b>Nguyên nhân hình thành độc quyền</b>:</p><ol class="pts"><li>Sự phát triển của lực lượng sản xuất</li><li>Cạnh tranh</li><li>Khủng hoảng và sự phát triển của hệ thống tín dụng</li></ol>
+<p><b>Độc quyền nhà nước</b>: nhà nước nắm vị thế độc quyền trên cơ sở duy trì sức mạnh của các tổ chức độc quyền ở các lĩnh vực then chốt.</p><p class="lh"><b>Nguyên nhân</b>:</p><ol class="pts"><li>Tích tụ, tập trung càng cao đòi hỏi điều tiết từ một trung tâm</li><li>Xuất hiện ngành mới vốn lớn, thu hồi chậm mà tư nhân không muốn đầu tư</li><li>Phân hóa giàu nghèo, mâu thuẫn giai cấp</li><li>Quốc tế hóa đời sống kinh tế vấp phải hàng rào quốc gia. <b>Bản chất</b>: phục vụ lợi ích của các tổ chức độc quyền tư nhân, duy trì CNTB</li></ol>
+<div class="grid2"><div class="box ok"><b>Tác động tích cực</b><ul class="pts"><li>Khả năng to lớn nghiên cứu, triển khai KH–KT</li><li>Tăng NSLĐ, năng lực cạnh tranh</li><li>Thúc đẩy kinh tế theo hướng sản xuất lớn hiện đại</li></ul></div>
+<div class="box trap"><b>Tác động tiêu cực</b><ul class="pts"><li>Cạnh tranh không hoàn hảo gây thiệt hại cho người tiêu dùng</li><li>Có thể kìm hãm tiến bộ kỹ thuật</li><li>Tăng phân hóa giàu nghèo</li></ul></div></div>
+<p class="lh"><b>Cạnh tranh trong trạng thái độc quyền</b>:</p><ul class="pts"><li>Giữa tổ chức độc quyền với doanh nghiệp ngoài độc quyền</li><li>Giữa các tổ chức độc quyền với nhau</li><li>Trong nội bộ tổ chức độc quyền</li></ul><p>→ Độc quyền <b>không thủ tiêu</b> cạnh tranh mà làm cạnh tranh gay gắt hơn.</p>
 <h3 id="c4-lenin">4.2.1. 5 đặc điểm kinh tế của độc quyền (Lênin)</h3>
 <ol><li><b>Các tổ chức độc quyền có quy mô tích tụ và tập trung tư bản lớn</b>. Hình thức từ thấp đến cao: <b>Cartel → Syndicate → Trust → Consortium</b>.
 <ul><li><b>Cartel</b>: ký hiệp nghị về giá cả, sản lượng, thị trường, kỳ hạn thanh toán; các thành viên vẫn độc lập sản xuất và lưu thông → lỏng lẻo nhất.</li>
@@ -364,8 +364,8 @@ THEORY.ch4 = `
 <ul><li>Hình thức độc quyền mới: <b>Concern</b> (đa ngành, hàng trăm xí nghiệp ở nhiều nước) và <b>Conglomerate</b> (kết hợp hàng chục hãng vừa và nhỏ không liên quan trực tiếp về sản xuất, thu lợi từ kinh doanh chứng khoán). Xu hướng thành <b>công ty xuyên quốc gia (TNCs)</b>.</li>
 <li>Xuất khẩu tư bản mới: luồng chủ yếu <b>giữa các nước phát triển với nhau</b>; chủ thể chính là TNCs (đặc biệt FDI), xuất hiện chủ thể từ nước đang phát triển; hình thức đa dạng, đan xen với xuất khẩu hàng hóa; nguyên tắc <b>cùng có lợi</b> được đề cao.</li>
 <li>Phân chia lãnh thổ ảnh hưởng thay bằng chiến tranh thương mại, xung đột sắc tộc, tôn giáo.</li></ul>
-<div class="grid2"><div class="box ok"><b>Vai trò tích cực của CNTB</b>Thúc đẩy LLSX phát triển nhanh; chuyển sản xuất nhỏ thành sản xuất lớn hiện đại; thực hiện xã hội hóa sản xuất.</div>
-<div class="box trap"><b>Giới hạn của CNTB</b>Mục đích vì lợi ích thiểu số tư sản; gây chiến tranh, xung đột; phân hóa giàu nghèo ngày càng sâu sắc.</div></div>
+<div class="grid2"><div class="box ok"><b>Vai trò tích cực của CNTB</b><ul class="pts"><li>Thúc đẩy LLSX phát triển nhanh</li><li>Chuyển sản xuất nhỏ thành sản xuất lớn hiện đại</li><li>Thực hiện xã hội hóa sản xuất</li></ul></div>
+<div class="box trap"><b>Giới hạn của CNTB</b><ul class="pts"><li>Mục đích vì lợi ích thiểu số tư sản</li><li>Gây chiến tranh, xung đột</li><li>Phân hóa giàu nghèo ngày càng sâu sắc</li></ul></div></div>
 `;
 
 THEORY.ch5 = `
@@ -373,7 +373,7 @@ THEORY.ch5 = `
 <p class="lead">Bản tóm tắt ý chính để làm trắc nghiệm.</p>
 <h3 id="c5-kn">5.1. Kinh tế thị trường định hướng XHCN</h3>
 <p><b>Khái niệm</b>: nền kinh tế vận hành theo các <b>quy luật của thị trường</b>, đồng thời góp phần hướng tới từng bước xác lập xã hội <b>dân giàu, nước mạnh, dân chủ, công bằng, văn minh</b>; có sự <b>điều tiết của Nhà nước</b> do <b>Đảng Cộng sản Việt Nam lãnh đạo</b>.</p>
-<p><b>Tính tất yếu</b>: ① phù hợp xu hướng phát triển khách quan của Việt Nam trong bối cảnh thế giới; ② do tính ưu việt trong thúc đẩy phát triển; ③ phù hợp nguyện vọng dân giàu, nước mạnh, dân chủ, công bằng, văn minh.</p>
+<p class="lh"><b>Tính tất yếu</b>:</p><ol class="pts"><li>Phù hợp xu hướng phát triển khách quan của Việt Nam trong bối cảnh thế giới</li><li>Do tính ưu việt trong thúc đẩy phát triển</li><li>Phù hợp nguyện vọng dân giàu, nước mạnh, dân chủ, công bằng, văn minh</li></ol>
 <h4>5 đặc trưng</h4>
 <table class="stack"><thead><tr><th>Về</th><th>Nội dung</th></tr></thead><tbody>
 <tr><td>Mục tiêu</td><td>Phát triển LLSX, xây dựng cơ sở vật chất – kỹ thuật của CNXH; nâng cao đời sống nhân dân; dân giàu, nước mạnh, dân chủ, công bằng, văn minh.</td></tr>
@@ -383,15 +383,15 @@ THEORY.ch5 = `
 <tr><td>Tăng trưởng – công bằng</td><td>Gắn tăng trưởng kinh tế với công bằng xã hội <b>ngay trong từng chính sách</b>, từng giai đoạn phát triển.</td></tr></tbody></table>
 <h3 id="c5-tc">5.2. Hoàn thiện thể chế</h3>
 <p><b>Thể chế</b>: quy tắc, luật pháp, bộ máy quản lý, cơ chế vận hành điều chỉnh hoạt động con người. <b>Thể chế kinh tế</b>: điều chỉnh hành vi các chủ thể kinh tế và quan hệ kinh tế.</p>
-<p><b>Lý do phải hoàn thiện</b>: thể chế ① chưa đồng bộ; ② chưa đầy đủ; ③ còn kém hiệu lực, hiệu quả, thiếu các yếu tố thị trường và loại thị trường.</p>
-<p><b>Nội dung hoàn thiện</b>: về sở hữu và phát triển các thành phần kinh tế (thể chế hóa quyền tài sản, đất đai, tài nguyên, vốn nhà nước, sở hữu trí tuệ, hợp đồng, các loại hình doanh nghiệp); phát triển đồng bộ yếu tố thị trường và các loại thị trường; gắn tăng trưởng với tiến bộ, công bằng xã hội và hội nhập quốc tế (đa phương hóa, đa dạng hóa); nâng cao năng lực hệ thống chính trị.</p>
+<p class="lh"><b>Lý do phải hoàn thiện</b> (thể chế còn):</p><ol class="pts"><li>Chưa đồng bộ</li><li>Chưa đầy đủ</li><li>Còn kém hiệu lực, hiệu quả, thiếu các yếu tố thị trường và loại thị trường</li></ol>
+<p class="lh"><b>Nội dung hoàn thiện</b>:</p><ul class="pts"><li>Về sở hữu và phát triển các thành phần kinh tế (thể chế hóa quyền tài sản, đất đai, tài nguyên, vốn nhà nước, sở hữu trí tuệ, hợp đồng, các loại hình doanh nghiệp)</li><li>Phát triển đồng bộ yếu tố thị trường và các loại thị trường</li><li>Gắn tăng trưởng với tiến bộ, công bằng xã hội và hội nhập quốc tế (đa phương hóa, đa dạng hóa)</li><li>Nâng cao năng lực hệ thống chính trị</li></ul>
 <h3 id="c5-li">5.3. Các quan hệ lợi ích kinh tế</h3>
 <p><b>Lợi ích kinh tế</b>: lợi ích vật chất thu được khi thực hiện hoạt động kinh tế. <b>Bản chất</b>: phản ánh mục đích và động cơ của các quan hệ giữa các chủ thể. <b>Biểu hiện</b>: chủ doanh nghiệp → lợi nhuận; người lao động → thu nhập (tiền công).</p>
 <p><b>Vai trò</b>: là <b>động lực trực tiếp</b> của các chủ thể và hoạt động kinh tế – xã hội; là cơ sở thúc đẩy các lợi ích khác.</p>
-<p>Quan hệ lợi ích kinh tế vừa <b>thống nhất</b> vừa <b>mâu thuẫn</b>. Nhân tố ảnh hưởng: ① trình độ phát triển LLSX; ② địa vị của chủ thể trong hệ thống QHSX; ③ chính sách phân phối thu nhập của nhà nước; ④ hội nhập kinh tế quốc tế.</p>
-<p><b>4 quan hệ lợi ích cơ bản</b>: người lao động – người sử dụng lao động; giữa những người sử dụng lao động; giữa những người lao động; lợi ích cá nhân – nhóm – xã hội.</p>
+<p>Quan hệ lợi ích kinh tế vừa <b>thống nhất</b> vừa <b>mâu thuẫn</b>.</p><p class="lh"><b>Nhân tố ảnh hưởng</b>:</p><ol class="pts"><li>Trình độ phát triển LLSX</li><li>Địa vị của chủ thể trong hệ thống QHSX</li><li>Chính sách phân phối thu nhập của nhà nước</li><li>Hội nhập kinh tế quốc tế</li></ol>
+<p class="lh"><b>4 quan hệ lợi ích cơ bản</b>:</p><ul class="pts"><li>Người lao động – người sử dụng lao động</li><li>Giữa những người sử dụng lao động</li><li>Giữa những người lao động</li><li>Lợi ích cá nhân – nhóm – xã hội</li></ul>
 <p><b>Phương thức thực hiện</b>: theo nguyên tắc thị trường; theo chính sách nhà nước và vai trò các tổ chức xã hội.</p>
-<p><b>Vai trò nhà nước</b>: bảo vệ lợi ích hợp pháp, tạo môi trường thuận lợi; điều hòa lợi ích cá nhân – doanh nghiệp – xã hội; kiểm soát, ngăn ngừa quan hệ lợi ích tiêu cực; giải quyết mâu thuẫn (có sự tham gia của các bên, có nhân nhượng, <b>đặt lợi ích đất nước lên trên hết</b>).</p>
+<p class="lh"><b>Vai trò nhà nước</b>:</p><ul class="pts"><li>Bảo vệ lợi ích hợp pháp, tạo môi trường thuận lợi</li><li>Điều hòa lợi ích cá nhân – doanh nghiệp – xã hội</li><li>Kiểm soát, ngăn ngừa quan hệ lợi ích tiêu cực</li><li>Giải quyết mâu thuẫn (có sự tham gia của các bên, có nhân nhượng, <b>đặt lợi ích đất nước lên trên hết</b>)</li></ul>
 `;
 
 THEORY.ch6 = `
@@ -400,15 +400,15 @@ THEORY.ch6 = `
 <h3 id="c6-cm">6.1.1. Các cuộc cách mạng công nghiệp</h3>
 <p><b>Cách mạng công nghiệp</b>: bước phát triển nhảy vọt về chất trình độ của <b>tư liệu lao động</b> trên cơ sở phát minh đột phá về kỹ thuật, công nghệ, kéo theo thay đổi căn bản về phân công lao động xã hội và năng suất lao động.</p>
 <table class="stack"><thead><tr><th>Cuộc CMCN</th><th>Thời gian</th><th>Cốt lõi</th></tr></thead><tbody><tr><td>Lần 1</td><td>Giữa TK XVIII – giữa TK XIX (Anh)</td><td><b>Cơ giới hóa</b>: thủ công → máy móc, dùng <b>hơi nước</b></td></tr><tr><td>Lần 2</td><td>Nửa cuối TK XIX – đầu TK XX</td><td><b>Điện</b>: dây chuyền chuyên môn hóa, cơ khí → <b>điện – cơ khí</b></td></tr><tr><td>Lần 3</td><td>Những năm 60 – cuối TK XX</td><td><b>Công nghệ thông tin</b>: tự động hóa, điện tử – cơ khí → <b>công nghệ số</b></td></tr><tr><td>Lần 4</td><td>Đầu TK XXI</td><td>Kết hợp <b>vật lý – số – sinh học</b>: in 3D, IoT, dữ liệu lớn, AI, chuỗi khối, gen</td></tr></tbody></table><p class="mini"><b>Mẹo nhớ:</b> Hơi nước → Điện → Máy tính → Kết nối số. <b>Hay hỏi TN:</b> phát minh lần 1 là máy hơi nước (James Watt), xe kéo sợi Jenny, máy dệt (Cartwright).</p>
-<p><b>Vai trò CMCN</b>: thúc đẩy phát triển LLSX; thúc đẩy hoàn thiện QHSX (sở hữu, tổ chức quản lý, phân phối); thúc đẩy đổi mới phương thức quản trị phát triển.</p>
+<p class="lh"><b>Vai trò CMCN</b>:</p><ul class="pts"><li>Thúc đẩy phát triển LLSX</li><li>Thúc đẩy hoàn thiện QHSX (sở hữu, tổ chức quản lý, phân phối)</li><li>Thúc đẩy đổi mới phương thức quản trị phát triển</li></ul>
 <h3 id="c6-cnh">6.1.1.2. Công nghiệp hóa và các mô hình</h3>
 <p><b>Công nghiệp hóa</b>: chuyển nền sản xuất từ <b>lao động thủ công là chính</b> sang <b>lao động bằng máy móc</b> nhằm tạo NSLĐ xã hội cao.</p>
 <ul><li><b>Cổ điển (Anh)</b>: gắn CMCN lần 1, bắt đầu từ <b>công nghiệp nhẹ</b> (dệt) — vốn ít, lợi nhuận nhanh.</li>
 <li><b>Kiểu Liên Xô (cũ)</b>: ưu tiên <b>công nghiệp nặng</b>.</li>
 <li><b>Nhật Bản và NICs</b>: <b>rút ngắn</b>, đẩy mạnh xuất khẩu, thay thế nhập khẩu, tận dụng KH–CN nước đi trước.</li></ul>
 <p><b>CNH, HĐH ở Việt Nam</b>: quá trình chuyển đổi căn bản, toàn diện các hoạt động sản xuất kinh doanh, dịch vụ, quản lý kinh tế – xã hội, từ lao động thủ công là chính sang sử dụng phổ biến sức lao động với công nghệ, phương tiện, phương pháp tiên tiến, hiện đại, dựa trên phát triển công nghiệp và tiến bộ KH–CN.</p>
-<p><b>Tính tất yếu</b>: ① CNH là quy luật phổ biến của phát triển LLSX mà mọi quốc gia đều trải qua; ② với nước kém phát triển quá độ lên CNXH, phải xây dựng cơ sở vật chất – kỹ thuật từ đầu qua CNH, HĐH.</p>
-<p><b>Nội dung</b>: tạo lập điều kiện chuyển đổi; ứng dụng thành tựu KH–CN mới; chuyển đổi cơ cấu kinh tế hiện đại, hợp lý, hiệu quả; hoàn thiện QHSX phù hợp LLSX; sẵn sàng thích ứng CMCN 4.0.</p>
+<p class="lh"><b>Tính tất yếu</b>:</p><ol class="pts"><li>CNH là quy luật phổ biến của phát triển LLSX mà mọi quốc gia đều trải qua</li><li>Với nước kém phát triển quá độ lên CNXH, phải xây dựng cơ sở vật chất – kỹ thuật từ đầu qua CNH, HĐH</li></ol>
+<p class="lh"><b>Nội dung</b>:</p><ul class="pts"><li>Tạo lập điều kiện chuyển đổi</li><li>Ứng dụng thành tựu KH–CN mới</li><li>Chuyển đổi cơ cấu kinh tế hiện đại, hợp lý, hiệu quả</li><li>Hoàn thiện QHSX phù hợp LLSX</li><li>Sẵn sàng thích ứng CMCN 4.0</li></ul>
 <h3 id="c6-hn">6.2. Hội nhập kinh tế quốc tế</h3>
 <p><b>Khái niệm</b>: quốc gia <b>gắn kết</b> nền kinh tế của mình với kinh tế thế giới, dựa trên <b>chia sẻ lợi ích</b> và <b>tuân thủ chuẩn mực quốc tế chung</b>.</p>
 <div class="grid2"><div class="box tip"><b>Tính tất yếu (2)</b><ol><li>Xu thế khách quan của <b>toàn cầu hóa</b> kinh tế.</li><li>Phương thức phát triển phổ biến, nhất là với nước <b>đang và kém phát triển</b>.</li></ol></div>
@@ -422,6 +422,6 @@ THEORY.ch6 = `
 <li>Hoàn thiện <b>thể chế kinh tế và luật pháp</b>.</li>
 <li>Nâng cao <b>năng lực cạnh tranh</b> quốc tế.</li>
 <li>Xây dựng nền kinh tế <b>độc lập, tự chủ</b>: hoàn thiện đường lối; <b>đẩy mạnh CNH, HĐH (nhiệm vụ trọng tâm)</b>; mở rộng kinh tế đối ngoại; tăng năng lực cạnh tranh; kết hợp kinh tế với quốc phòng, an ninh, đối ngoại.</li></ol>
-<div class="box key"><b>Hay hỏi TN</b>Chủ thể hội nhập: nhà nước quan trọng nhưng không duy nhất · VN cơ bản hoàn thành lộ trình cắt giảm thuế theo WTO từ <b>2014</b> · Nhiệm vụ trọng tâm xây dựng kinh tế độc lập, tự chủ: <b>CNH, HĐH</b>.</div>
+<div class="box key"><b>Hay hỏi TN</b><ul class="pts"><li>Chủ thể hội nhập: nhà nước quan trọng nhưng không duy nhất</li><li>VN cơ bản hoàn thành lộ trình cắt giảm thuế theo WTO từ <b>2014</b></li><li>Nhiệm vụ trọng tâm xây dựng kinh tế độc lập, tự chủ: <b>CNH, HĐH</b></li></ul></div>
 `;
 
