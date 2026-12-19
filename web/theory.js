@@ -399,11 +399,7 @@ THEORY.ch6 = `
 <p class="lead">Bản tóm tắt ý chính để làm trắc nghiệm.</p>
 <h3 id="c6-cm">6.1.1. Các cuộc cách mạng công nghiệp</h3>
 <p><b>Cách mạng công nghiệp</b>: bước phát triển nhảy vọt về chất trình độ của <b>tư liệu lao động</b> trên cơ sở phát minh đột phá về kỹ thuật, công nghệ, kéo theo thay đổi căn bản về phân công lao động xã hội và năng suất lao động.</p>
-<table class="stack"><thead><tr><th>Cuộc CMCN</th><th>Thời gian</th><th>Nội dung cốt lõi</th></tr></thead><tbody>
-<tr><td>Lần 1</td><td>Giữa TK XVIII – giữa TK XIX (bắt đầu ở Anh)</td><td>Thủ công → máy móc; <b>cơ giới hóa</b> bằng năng lượng nước và <b>hơi nước</b> (máy hơi nước James Watt, xe kéo sợi Jenny, máy dệt Cartwright)</td></tr>
-<tr><td>Lần 2</td><td>Nửa cuối TK XIX – đầu TK XX</td><td><b>Điện</b> và động cơ điện, dây chuyền sản xuất chuyên môn hóa; cơ khí → điện – cơ khí, tự động hóa</td></tr>
-<tr><td>Lần 3</td><td>Những năm 60 – cuối TK XX</td><td><b>Công nghệ thông tin</b>, tự động hóa sản xuất; điện tử – cơ khí → <b>công nghệ số</b>; kinh tế tri thức</td></tr>
-<tr><td>Lần 4</td><td>Đầu TK XXI</td><td>Vật lý (in 3D…), công nghệ số (<b>IoT, dữ liệu lớn, AI, chuỗi khối</b>), sinh học (gen, tế bào)</td></tr></tbody></table>
+<table class="stack"><thead><tr><th>Cuộc CMCN</th><th>Thời gian</th><th>Cốt lõi</th></tr></thead><tbody><tr><td>Lần 1</td><td>Giữa TK XVIII – giữa TK XIX (Anh)</td><td><b>Cơ giới hóa</b>: thủ công → máy móc, dùng <b>hơi nước</b></td></tr><tr><td>Lần 2</td><td>Nửa cuối TK XIX – đầu TK XX</td><td><b>Điện</b>: dây chuyền chuyên môn hóa, cơ khí → <b>điện – cơ khí</b></td></tr><tr><td>Lần 3</td><td>Những năm 60 – cuối TK XX</td><td><b>Công nghệ thông tin</b>: tự động hóa, điện tử – cơ khí → <b>công nghệ số</b></td></tr><tr><td>Lần 4</td><td>Đầu TK XXI</td><td>Kết hợp <b>vật lý – số – sinh học</b>: in 3D, IoT, dữ liệu lớn, AI, chuỗi khối, gen</td></tr></tbody></table><p class="mini"><b>Mẹo nhớ:</b> Hơi nước → Điện → Máy tính → Kết nối số. <b>Hay hỏi TN:</b> phát minh lần 1 là máy hơi nước (James Watt), xe kéo sợi Jenny, máy dệt (Cartwright).</p>
 <p><b>Vai trò CMCN</b>: thúc đẩy phát triển LLSX; thúc đẩy hoàn thiện QHSX (sở hữu, tổ chức quản lý, phân phối); thúc đẩy đổi mới phương thức quản trị phát triển.</p>
 <h3 id="c6-cnh">6.1.1.2. Công nghiệp hóa và các mô hình</h3>
 <p><b>Công nghiệp hóa</b>: chuyển nền sản xuất từ <b>lao động thủ công là chính</b> sang <b>lao động bằng máy móc</b> nhằm tạo NSLĐ xã hội cao.</p>
