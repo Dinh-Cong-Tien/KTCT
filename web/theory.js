@@ -410,11 +410,18 @@ THEORY.ch6 = `
 <p><b>Tính tất yếu</b>: ① CNH là quy luật phổ biến của phát triển LLSX mà mọi quốc gia đều trải qua; ② với nước kém phát triển quá độ lên CNXH, phải xây dựng cơ sở vật chất – kỹ thuật từ đầu qua CNH, HĐH.</p>
 <p><b>Nội dung</b>: tạo lập điều kiện chuyển đổi; ứng dụng thành tựu KH–CN mới; chuyển đổi cơ cấu kinh tế hiện đại, hợp lý, hiệu quả; hoàn thiện QHSX phù hợp LLSX; sẵn sàng thích ứng CMCN 4.0.</p>
 <h3 id="c6-hn">6.2. Hội nhập kinh tế quốc tế</h3>
-<p><b>Khái niệm</b>: quá trình quốc gia gắn kết nền kinh tế của mình với kinh tế thế giới dựa trên <b>chia sẻ lợi ích</b> đồng thời <b>tuân thủ các chuẩn mực quốc tế chung</b>.</p>
-<p><b>Tính tất yếu</b>: ① xu thế khách quan trong bối cảnh toàn cầu hóa; ② là phương thức phát triển phổ biến của các nước, nhất là nước đang và kém phát triển.</p>
-<p><b>Nội dung</b>: chuẩn bị điều kiện để hội nhập hiệu quả; thực hiện đa dạng các hình thức, mức độ hội nhập.</p>
-<div class="grid2"><div class="box ok"><b>Tác động tích cực</b>Mở rộng thị trường, tiếp thu KH–CN, vốn, chuyển dịch cơ cấu; nâng cao chất lượng nguồn nhân lực; thúc đẩy hội nhập văn hóa, chính trị, củng cố an ninh quốc phòng.</div>
-<div class="box trap"><b>Tác động tiêu cực</b>Cạnh tranh gay gắt, doanh nghiệp phá sản; tăng phụ thuộc bên ngoài; phân phối lợi ích không công bằng, tăng khoảng cách giàu nghèo; nguy cơ cơ cấu kinh tế bất lợi (thâm dụng tài nguyên, lao động, giá trị gia tăng thấp); thách thức chủ quyền, an ninh; xói mòn bản sắc văn hóa; khủng bố, buôn lậu, tội phạm xuyên quốc gia…</div></div>
-<p><b>Phương hướng nâng cao hiệu quả</b>: ① nhận thức sâu sắc thời cơ và thách thức (nhà nước là chủ thể quan trọng nhưng không duy nhất); ② xây dựng chiến lược, lộ trình phù hợp; ③ tích cực, chủ động tham gia liên kết quốc tế, thực hiện đầy đủ cam kết (ASEAN, APEC, ASEM, WTO — cơ bản hoàn thành lộ trình cắt giảm thuế theo WTO từ 2014); ④ hoàn thiện thể chế kinh tế và luật pháp; ⑤ nâng cao năng lực cạnh tranh quốc tế; ⑥ xây dựng nền kinh tế <b>độc lập, tự chủ</b> (đẩy mạnh CNH, HĐH là nhiệm vụ trọng tâm).</p>
+<p><b>Khái niệm</b>: quốc gia <b>gắn kết</b> nền kinh tế của mình với kinh tế thế giới, dựa trên <b>chia sẻ lợi ích</b> và <b>tuân thủ chuẩn mực quốc tế chung</b>.</p>
+<div class="grid2"><div class="box tip"><b>Tính tất yếu (2)</b><ol><li>Xu thế khách quan của <b>toàn cầu hóa</b> kinh tế.</li><li>Phương thức phát triển phổ biến, nhất là với nước <b>đang và kém phát triển</b>.</li></ol></div>
+<div class="box tip"><b>Nội dung (2)</b><ol><li><b>Chuẩn bị điều kiện</b> để hội nhập hiệu quả.</li><li>Thực hiện <b>đa dạng hình thức, mức độ</b> hội nhập.</li></ol></div></div>
+<div class="grid2"><div class="box ok"><b>Tác động tích cực (3)</b><ul><li>Mở rộng thị trường; tiếp thu KH–CN, vốn; chuyển dịch cơ cấu kinh tế.</li><li>Nâng cao chất lượng nguồn nhân lực.</li><li>Thúc đẩy hội nhập văn hóa, chính trị; củng cố an ninh quốc phòng.</li></ul></div>
+<div class="box trap"><b>Tác động tiêu cực (6)</b><ul><li>Cạnh tranh gay gắt → doanh nghiệp khó khăn, phá sản.</li><li>Tăng <b>phụ thuộc</b> thị trường bên ngoài.</li><li>Phân phối lợi ích không công bằng → tăng giàu nghèo.</li><li>Cơ cấu kinh tế bất lợi: nhiều tài nguyên, lao động, giá trị gia tăng thấp.</li><li>Thách thức chủ quyền, an ninh, trật tự xã hội; xói mòn bản sắc văn hóa.</li><li>Khủng bố, buôn lậu, tội phạm xuyên quốc gia, dịch bệnh, nhập cư trái phép.</li></ul></div></div>
+<p><b>Phương hướng nâng cao hiệu quả (6)</b></p>
+<ol><li><b>Nhận thức</b> sâu sắc thời cơ và thách thức (nhà nước là chủ thể quan trọng nhưng <b>không duy nhất</b>).</li>
+<li>Xây dựng <b>chiến lược, lộ trình</b> hội nhập phù hợp.</li>
+<li><b>Chủ động</b> tham gia liên kết quốc tế, thực hiện đầy đủ cam kết (ASEAN, APEC, ASEM, WTO, FTA).</li>
+<li>Hoàn thiện <b>thể chế kinh tế và luật pháp</b>.</li>
+<li>Nâng cao <b>năng lực cạnh tranh</b> quốc tế.</li>
+<li>Xây dựng nền kinh tế <b>độc lập, tự chủ</b>: hoàn thiện đường lối; <b>đẩy mạnh CNH, HĐH (nhiệm vụ trọng tâm)</b>; mở rộng kinh tế đối ngoại; tăng năng lực cạnh tranh; kết hợp kinh tế với quốc phòng, an ninh, đối ngoại.</li></ol>
+<div class="box key"><b>Hay hỏi TN</b>Chủ thể hội nhập: nhà nước quan trọng nhưng không duy nhất · VN cơ bản hoàn thành lộ trình cắt giảm thuế theo WTO từ <b>2014</b> · Nhiệm vụ trọng tâm xây dựng kinh tế độc lập, tự chủ: <b>CNH, HĐH</b>.</div>
 `;
 
