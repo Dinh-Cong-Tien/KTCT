@@ -70,7 +70,7 @@ THEORY.ch2 = `
 <p><b>Lượng giá trị</b> của hàng hóa là <b>lượng lao động xã hội</b> của người sản xuất hàng hóa kết tinh trong hàng hóa.</p>
 <p><b>Thước đo</b>: <b>thời gian lao động xã hội cần thiết</b> (TGLĐXHCT) — thời gian cần thiết để sản xuất ra một hàng hóa trong <b>điều kiện bình thường</b> của xã hội: trình độ kỹ thuật <b>trung bình</b>, trình độ khéo léo <b>trung bình</b> và cường độ lao động <b>trung bình</b>.</p>
 <div class="box key"><b>Ghi nhớ</b>Lượng giá trị đo bằng thời gian lao động <b>xã hội</b> cần thiết, <b>không</b> đo bằng thời gian lao động <b>cá biệt</b>. Trên thực tế, TGLĐXHCT thường gần với thời gian lao động cá biệt của người cung cấp <b>đại bộ phận</b> hàng hóa đó trên thị trường.</div>
-<p><b>Cấu thành lượng giá trị</b>: <span class="f">W = c + v + m</span> — trong đó <b>c</b> là giá trị cũ (hao phí lao động quá khứ chuyển vào), <b>v + m</b> là giá trị mới (lao động sống tạo ra).</p>
+<p><b>Cấu thành lượng giá trị</b>: <span class="f">G = c + v + m</span> — trong đó <b>c</b> là giá trị cũ (hao phí lao động quá khứ chuyển vào), <b>v + m</b> là giá trị mới (lao động sống tạo ra).</p>
 
 <h4>Nhân tố 1: Năng suất lao động (NSLĐ)</h4>
 <p>NSLĐ là <b>năng lực sản xuất</b> của người lao động, tính bằng <b>số sản phẩm trên một đơn vị thời gian</b> hoặc <b>thời gian hao phí để làm ra một đơn vị sản phẩm</b>.</p>
@@ -298,11 +298,11 @@ THEORY.ch3 = `
 <tr><td>Quan hệ phản ánh</td><td>Tư bản – công nhân</td><td>Tư bản – tư bản</td></tr></tbody></table>
 
 <h3 id="c3-ln">3.3.1. Chi phí sản xuất và lợi nhuận</h3>
-<p>Đối với xã hội, giá trị hàng hóa là hao phí lao động thực tế: <span class="f">W = c + (v + m)</span> = lao động quá khứ + lao động sống.</p>
-<p>Đối với nhà tư bản, chỉ cần ứng tư bản để mua đầu vào: <b>chi phí sản xuất TBCN</b> <span class="f">k = c + v</span> → <span class="f">W = k + m</span>.</p>
+<p>Đối với xã hội, giá trị hàng hóa là hao phí lao động thực tế: <span class="f">G = c + (v + m)</span> = lao động quá khứ + lao động sống.</p>
+<p>Đối với nhà tư bản, chỉ cần ứng tư bản để mua đầu vào: <b>chi phí sản xuất TBCN</b> <span class="f">k = c + v</span> → <span class="f">G = k + m</span>.</p>
 <p><b>Chi phí sản xuất TBCN</b> là phần giá trị của hàng hóa bù lại giá cả của TLSX đã tiêu dùng và giá cả sức lao động đã sử dụng để sản xuất ra hàng hóa ấy.</p>
-<ul><li>Về chất: W là <b>chi phí lao động thực tế</b>; k là <b>chi phí về tư bản</b>.</li><li>Về lượng: <b>W &gt; k</b>. Nhà tư bản quan tâm k vì k là giới hạn thực sự của lỗ lãi.</li></ul>
-<p><b>Lợi nhuận (p)</b>: khoản chênh lệch giữa giá trị hàng hóa và chi phí sản xuất. <b>Lợi nhuận là hình thái chuyển hóa của giá trị thặng dư</b>, được quan niệm là <b>con đẻ của toàn bộ tư bản ứng trước</b>: <span class="f">W = k + p</span>.</p>
+<ul><li>Về chất: G là <b>chi phí lao động thực tế</b>; k là <b>chi phí về tư bản</b>.</li><li>Về lượng: <b>G &gt; k</b>. Nhà tư bản quan tâm k vì k là giới hạn thực sự của lỗ lãi.</li></ul>
+<p><b>Lợi nhuận (p)</b>: khoản chênh lệch giữa giá trị hàng hóa và chi phí sản xuất. <b>Lợi nhuận là hình thái chuyển hóa của giá trị thặng dư</b>, được quan niệm là <b>con đẻ của toàn bộ tư bản ứng trước</b>: <span class="f">G = k + p</span>.</p>
 <div class="box trap"><b>Hay nhầm</b>Lợi nhuận <b>che giấu</b> bản chất bóc lột vì nó được xem là do toàn bộ tư bản (cả c) đẻ ra, trong khi thực chất chỉ v tạo ra m. Nếu bán đúng giá trị thì <b>p = m</b>.</div>
 <h4>Tỷ suất lợi nhuận (p')</h4>
 <p class="f big center">p' = p / (c + v) × 100%</p>
