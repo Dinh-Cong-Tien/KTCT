@@ -314,15 +314,15 @@ THEORY.ch3 = `
 
 <h3 id="c3-lnbq">3.3.1.4. Lợi nhuận bình quân và giá cả sản xuất</h3>
 <p>Do <b>cạnh tranh giữa các ngành</b> (tư bản tự do di chuyển từ ngành p' thấp sang ngành p' cao) → p' các ngành dần bằng nhau → hình thành <b>tỷ suất lợi nhuận bình quân</b>.</p>
-<p class="f big center">p'<sub>bq</sub> = Σm / Σ(c + v) × 100% &nbsp;·&nbsp; p<sub>bq</sub> = p'<sub>bq</sub> × k</p>
-<p><b>Lợi nhuận bình quân</b>: số lợi nhuận bằng nhau của những tư bản bằng nhau đầu tư vào các ngành khác nhau. Khi đó giá trị hàng hóa chuyển hóa thành <b>giá cả sản xuất</b>: <span class="f">Giá cả sản xuất = k + p<sub>bq</sub></span>. Quy luật giá trị lúc này biểu hiện thành <b>quy luật giá cả sản xuất</b>.</p>
+<p class="f big center"><span class="ob">p'</span> = Σm / Σ(c + v) × 100% &nbsp;·&nbsp; <span class="ob">p</span> = <span class="ob">p'</span> × k</p>
+<p><b>Lợi nhuận bình quân</b>: số lợi nhuận bằng nhau của những tư bản bằng nhau đầu tư vào các ngành khác nhau. Khi đó giá trị hàng hóa chuyển hóa thành <b>giá cả sản xuất</b>: <span class="f">Giá cả sản xuất = k + <span class="ob">p</span></span>. Quy luật giá trị lúc này biểu hiện thành <b>quy luật giá cả sản xuất</b>.</p>
 
 <h3 id="c3-lntn">3.3.1.5. Lợi nhuận thương nghiệp</h3>
 <p>Là <b>số chênh lệch giữa giá bán và giá mua</b> hàng hóa. Nguồn gốc: <b>một phần giá trị thặng dư</b> mà nhà tư bản sản xuất <b>nhường</b> cho nhà tư bản thương nghiệp, do tư bản thương nghiệp giúp tiêu thụ hàng hóa. Nhà tư bản công nghiệp bán cho thương nghiệp <b>thấp hơn giá trị</b>, thương nghiệp bán <b>đúng giá trị</b>.</p>
 
 <h3 id="c3-lt">3.3.2. Lợi tức</h3>
 <p><b>Tư bản cho vay</b>: tư bản tiền tệ mà người chủ nhường cho người khác sử dụng trong một thời gian để nhận số lời — gọi là <b>lợi tức (z)</b>. Công thức vận động: <span class="f">T – T'</span>.</p>
-<p><b>Lợi tức</b> là một phần của lợi nhuận bình quân mà người đi vay trả cho người cho vay. Tỷ suất lợi tức: <span class="f">z' = z / TB cho vay × 100%</span>, với <b>0 &lt; z' &lt; p'<sub>bq</sub></b>.</p>
+<p><b>Lợi tức</b> là một phần của lợi nhuận bình quân mà người đi vay trả cho người cho vay. Tỷ suất lợi tức: <span class="f">z' = z / TB cho vay × 100%</span>, với <b>0 &lt; z' &lt; <span class="ob">p'</span></b>.</p>
 <p><b>Đặc điểm tư bản cho vay</b>: ① quyền sử dụng <b>tách khỏi</b> quyền sở hữu; ② là <b>hàng hóa đặc biệt</b> (người bán không mất quyền sở hữu, người mua chỉ được quyền sử dụng; giá cả do GTSD quyết định chứ không do giá trị); ③ là hình thái tư bản <b>phiến diện nhất</b> nhưng được <b>sùng bái nhất</b> (T – T' như tiền tự đẻ ra tiền).</p>
 
 <h3 id="c3-dt">3.3.3. Địa tô tư bản chủ nghĩa</h3>
