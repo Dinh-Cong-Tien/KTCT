@@ -568,6 +568,7 @@ $('#quiz').addEventListener('click',e=>{
   else if(t.dataset.k){let v=t.dataset.v;if(t.dataset.k==='n'&&v!=='all')v=+v;if(t.dataset.k==='shuf')v=v==='true';cfg[t.dataset.k]=v;renderSetup()}
   else if(t.id==='go')startQuiz();
   else if(t.id==='resume')resumeSes();
+  else if(t.id==='tosetup'){clearInterval(tick);saveSes();ses=null;renderSetup();scrollTo(0,0)}
   else if(t.id==='discard'){try{localStorage.removeItem(SKEY)}catch(e){}renderSetup()}
   else if(t.id==='clr'){if(t.dataset.sure){S.st={};S.hist=[];save();renderSetup()}else{t.dataset.sure=1;t.textContent='Bấm lần nữa để xóa hết'}}
   else if(t.dataset.o!=null)choose(+t.dataset.o);
@@ -594,7 +595,7 @@ function renderQ(){
     return `<button class="${c}" data-o="${oi}"${showAns?' disabled':''}><span class="k">${L[k]}</span><span>${esc(q.o[oi])}</span></button>`}).join('');
   const n=s.qs.length,answered=s.ans.filter(x=>x!=null).length;
   const dots=s.qs.map((x,j)=>{const aj=s.ans[j];let c='';if(aj!=null)c=s.mode==='luyen'?(aj===byId[x.id].a?'r':'w'):'a';return `<button class="${c}${j===s.i?' cur':''}" data-j="${j}" aria-label="Câu ${j+1}">${j+1}</button>`}).join('');
-  $('#quiz').innerHTML=`<div class="panel"><div class="qtop"><span><b style="color:var(--ink)">Câu ${s.i+1}/${n}</b> · ${chName(q.ch)}${q.gv?' · <span class="gvt">Đề thầy cô</span>':q.bk?' · <span class="gvt bk">Bộ 689 · câu '+q.id.slice(1)+'</span>':''} · ${s.mode==='luyen'?'Luyện tập':'Thi thử'} · đã làm ${answered}</span>${s.lim?'<span class="timer" id="tm"></span>':''}</div>
+  $('#quiz').innerHTML=`<div class="panel"><div class="qtop"><span><b style="color:var(--ink)">Câu ${s.i+1}/${n}</b> · ${chName(q.ch)}${q.gv?' · <span class="gvt">Đề thầy cô</span>':q.bk?' · <span class="gvt bk">Bộ 689 · câu '+q.id.slice(1)+'</span>':''} · ${s.mode==='luyen'?'Luyện tập':'Thi thử'} · đã làm ${answered}</span><span class="row">${s.lim?'<span class="timer" id="tm"></span>':''}<button class="lnk" id="tosetup" title="Bài đang làm vẫn được lưu, có thể làm tiếp sau">Làm đề khác</button></span></div>
   <div class="qbar"><i style="width:${answered/n*100}%"></i></div>
   <p class="qtext">${esc(q.q)}</p><div class="opts">${opts}</div>
   ${showAns?`<div class="fb ${a===q.a?'y':'n'}"><b>${a===q.a?'Chính xác!':'Chưa đúng — đáp án: '+L[it.ord.indexOf(q.a)]}</b><span class="fbw">Vì sao đúng:</span> ${esc(whyOk(q))}${q.chk?'<br><i class="mini">⚠ '+(q.bk?'Đáp án của bộ đề đáng ngờ hoặc theo giáo trình cũ.':'Đề gốc không có đáp án, đây là đáp án tự giải theo giáo trình.')+' Nên đối chiếu với thầy cô.</i>':''}${whyList(q,it.ord,a)}</div>`:''}
@@ -648,7 +649,7 @@ function showView(h){const id=VIEWS[h]||'v-ly-thuyet',nk=VIEWS[h]?h:'ly-thuyet';
 function route(){
   let h=location.hash.slice(1);const m=/^chuong-([2-6])$/.exec(h);if(!m&&!VIEWS[h])h='tong-quan';
   showView(h);scrollTo(0,0);
-  if(m)renderTheory(+m[1]);else if(h==='tong-quan')renderHome();else if(h==='trac-nghiem'){if(ses&&!ses.done)renderQ();else if(!ses)renderSetup()}else if(h==='the-nho')renderFlash();
+  if(m)renderTheory(+m[1]);else if(h==='tong-quan')renderHome();else if(h==='trac-nghiem'){if(ses&&!ses.done)renderQ();else if(!ses){if(loadSes())resumeSes();else renderSetup()}}else if(h==='the-nho')renderFlash();
 }
 if(S.lastCh)$('#navlt').href='#chuong-'+S.lastCh;
 /* ---------- Giữ máy chủ run.bat chạy khi còn mở tab, tự tắt khi đóng hết ---------- */
