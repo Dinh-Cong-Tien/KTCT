@@ -416,6 +416,7 @@ const QS=[];for(const ch of [2,3,4,5,6])(QB[ch]||[]).forEach((x,i)=>QS.push({id:
 const GVB=window.GV||{};for(const ch of [2,3,4,5,6])(GVB[ch]||[]).forEach((x,i)=>QS.push({id:'g'+ch+'-'+(i+1),ch,q:x[0],o:x[1],a:x[2],e:x[3],gv:1,chk:!!x[4]}));
 const B6=window.B689||{};for(const ch in B6)B6[ch].forEach(x=>QS.push({id:'b'+x[5],ch:+ch,q:x[0],o:x[1],a:x[2],e:x[3],bk:1,chk:!!x[4]}));
 const WHY=window.WHY||{},WHYF=window.WHY_FLAG||{};
+function whyOk(q){const w=WHY[q.id];return (w&&w[q.a])||q.e}
 function whyList(q,ord,picked){const w=WHY[q.id];if(!w)return '';const L='ABCD';const it=ord.map((oi,k)=>oi!==q.a&&w[oi]?`<li${oi===picked?' class="me"':''}><b>${L[k]}. ${esc(q.o[oi])}</b><span>${esc(w[oi])}</span></li>`:'').join('');const fl=WHYF[q.id]?`<p class="mini whyf">⚠ Đáp án gốc có thể chưa chuẩn: ${esc(WHYF[q.id])} Nên hỏi lại thầy cô.</p>`:'';return it?`<div class="why"><p>Vì sao các đáp án còn lại sai</p><ul>${it}</ul>${fl}</div>`:fl}
 const NGV=QS.filter(q=>q.gv).length,NBK=QS.filter(q=>q.bk).length;
 const chName=c=>'Chương '+c;
@@ -586,7 +587,7 @@ function renderQ(){
   $('#quiz').innerHTML=`<div class="panel"><div class="qtop"><span><b style="color:var(--ink)">Câu ${s.i+1}/${n}</b> · ${chName(q.ch)}${q.gv?' · <span class="gvt">Đề thầy cô</span>':q.bk?' · <span class="gvt bk">Bộ 689 · câu '+q.id.slice(1)+'</span>':''} · ${s.mode==='luyen'?'Luyện tập':'Thi thử'} · đã làm ${answered}</span>${s.lim?'<span class="timer" id="tm"></span>':''}</div>
   <div class="qbar"><i style="width:${answered/n*100}%"></i></div>
   <p class="qtext">${esc(q.q)}</p><div class="opts">${opts}</div>
-  ${showAns?`<div class="fb ${a===q.a?'y':'n'}"><b>${a===q.a?'Chính xác!':'Chưa đúng — đáp án: '+L[it.ord.indexOf(q.a)]}</b><span class="fbw">Vì sao đúng:</span> ${esc(q.e)}${q.chk?'<br><i class="mini">⚠ '+(q.bk?'Đáp án của bộ đề đáng ngờ hoặc theo giáo trình cũ.':'Đề gốc không có đáp án, đây là đáp án tự giải theo giáo trình.')+' Nên đối chiếu với thầy cô.</i>':''}${whyList(q,it.ord,a)}</div>`:''}
+  ${showAns?`<div class="fb ${a===q.a?'y':'n'}"><b>${a===q.a?'Chính xác!':'Chưa đúng — đáp án: '+L[it.ord.indexOf(q.a)]}</b><span class="fbw">Vì sao đúng:</span> ${esc(whyOk(q))}${q.chk?'<br><i class="mini">⚠ '+(q.bk?'Đáp án của bộ đề đáng ngờ hoặc theo giáo trình cũ.':'Đề gốc không có đáp án, đây là đáp án tự giải theo giáo trình.')+' Nên đối chiếu với thầy cô.</i>':''}${whyList(q,it.ord,a)}</div>`:''}
   <div class="qnav"><button class="btn" id="prev"${s.i?'':' disabled'}>← Câu trước</button><div class="row">${s.i<n-1?'<button class="btn pri" id="next">Câu tiếp →</button>':''}<button class="btn${s.i===n-1?' pri':''}" id="submit">${s.mode==='luyen'?'Xem kết quả':'Nộp bài'}</button></div></div>
   <div class="dots">${dots}</div></div>`;
   if(s.lim)timer();
@@ -600,7 +601,7 @@ function finish(){
   const chs=[...new Set(s.qs.map(x=>byId[x.id].ch))].sort();
   const brk=chs.map(c=>{const js=s.qs.map((x,j)=>j).filter(j=>byId[s.qs[j].id].ch===c),ok=js.filter(j=>s.ans[j]===byId[s.qs[j].id].a).length;return `<div><span>${chName(c)}</span><div class="meter"><i style="width:${ok/js.length*100}%"></i></div><span>${ok}/${js.length}</span></div>`}).join('');
   const L='ABCD',wr=s.qs.map((x,j)=>({x,j})).filter(o=>s.ans[o.j]!==byId[o.x.id].a);
-  const rev=wr.map(({x,j})=>{const q=byId[x.id],a=s.ans[j];return `<div class="rev"><p><b>Câu ${j+1}.</b> ${esc(q.q)}</p><p style="color:var(--no)">Bạn chọn: ${a==null?'(bỏ trống)':L[x.ord.indexOf(a)]+'. '+esc(q.o[a])}</p><p style="color:var(--ok)"><b>Đáp án: ${L[x.ord.indexOf(q.a)]}. ${esc(q.o[q.a])}</b></p><p class="mini">${esc(q.e)}${q.chk?' (Đáp án tự giải, cần đối chiếu.)':''}</p>${whyList(q,x.ord,a)}</div>`}).join('');
+  const rev=wr.map(({x,j})=>{const q=byId[x.id],a=s.ans[j];return `<div class="rev"><p><b>Câu ${j+1}.</b> ${esc(q.q)}</p><p style="color:var(--no)">Bạn chọn: ${a==null?'(bỏ trống)':L[x.ord.indexOf(a)]+'. '+esc(q.o[a])}</p><p style="color:var(--ok)"><b>Đáp án: ${L[x.ord.indexOf(q.a)]}. ${esc(q.o[q.a])}</b></p><p class="mini">${esc(whyOk(q))}${q.chk?' (Đáp án tự giải, cần đối chiếu.)':''}</p>${whyList(q,x.ord,a)}</div>`}).join('');
   const sc=Math.round(r/n*100)/10;
   $('#quiz').innerHTML=`<div class="panel"><div class="score"><div class="big">${r}/${n}</div><div><b style="font-size:20px">${sc>=8?'Rất tốt!':sc>=5?'Đạt — ôn lại câu sai để chắc hơn.':'Cần ôn thêm lý thuyết.'}</b><br><span class="mini">Quy ra thang 10: ${sc.toLocaleString('vi-VN')} điểm · thời gian ${Math.floor(sec/60)} phút ${sec%60} giây</span></div></div>
   <div class="brk">${brk}</div>
