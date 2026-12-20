@@ -204,6 +204,7 @@ p.lh{margin:14px 0 2px}.box .pts{margin:4px 0 4px}.box p.lh,.box>p{margin:6px 0}
 .chip small{font-weight:500;opacity:.75;margin-left:4px;font-size:13px}
 .lnk{background:none;border:0;color:var(--red);font:inherit;font-size:14px;font-weight:700;padding:6px 8px;cursor:pointer;min-height:36px}
 .tg{display:block;margin-top:14px;background:none;border:0;padding:6px 0;font:inherit;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;min-height:40px;text-align:left}.tg.on{color:var(--red)}
+.resume{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;margin-top:18px;border-radius:14px;border:2px solid var(--red);background:var(--surf)}.resume .mini{display:block;margin-top:2px}
 .ready{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:14px;background:var(--surf)}
 .ready b{display:block;font-size:20px;margin-bottom:2px}.btn.big{min-height:50px;padding:0 26px;font-size:17px}
 .qbar{height:6px;background:var(--surf);border-radius:6px;overflow:hidden;margin-bottom:18px}.qbar i{display:block;height:100%;background:var(--red);transition:width .25s}
@@ -515,6 +516,12 @@ renderBT();
 /* ---------- Trắc nghiệm ---------- */
 const cfg={src:'all',chs:new Set([2,3]),n:20,mode:'luyen',wrong:false,shuf:true};
 let ses=null,tick=null;
+const SKEY=KEY+'-ses';
+function saveSes(){try{if(ses&&!ses.done){const o=Object.assign({},ses,{el:Math.floor((Date.now()-ses.t0)/1000),cfg:Object.assign({},cfg,{chs:[...cfg.chs]})});localStorage.setItem(SKEY,JSON.stringify(o))}else localStorage.removeItem(SKEY)}catch(e){}}
+function loadSes(){try{const r=JSON.parse(localStorage.getItem(SKEY)||'null');if(r&&!r.done&&Array.isArray(r.qs)&&r.qs.length&&r.qs.every(x=>byId[x.id])&&Array.isArray(r.ans))return r}catch(e){}return null}
+function resumeSes(){const r=loadSes();if(!r){renderSetup();return}if(r.cfg)Object.assign(cfg,r.cfg,{chs:new Set(r.cfg.chs)});delete r.cfg;r.t0=Date.now()-(r.el||0)*1000;delete r.el;r.i=Math.min(Math.max(0,r.i|0),r.qs.length-1);ses=r;
+  if(location.hash!=='#trac-nghiem')history.replaceState(null,'','#trac-nghiem');clearInterval(tick);if(ses.lim)tick=setInterval(timer,1000);showView('trac-nghiem');scrollTo(0,0);renderQ()}
+addEventListener('pagehide',saveSes);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSes()});
 const NOSHUF=/^(Cả |Tất cả|Không có|Cả hai|Các phương án|[a-d]\s*(và|,)\s*[a-d])/i;
 const SRCS=[['gv','Đề thầy cô','Đề thầy cô phát, sát đề thi nhất.',q=>q.gv],['bk','Bộ 689 câu','Bộ đề sưu tầm, đã lọc bỏ phần không học.',q=>q.bk],['tu','Câu tự soạn','Soạn từ slide, có giải thích chi tiết.',q=>!q.gv&&!q.bk],['all','Trộn tất cả','Lấy ngẫu nhiên từ cả ba bộ đề.',q=>true]];
 const inSrc=q=>SRCS.find(x=>x[0]===cfg.src)[3](q);
@@ -530,7 +537,8 @@ function renderSetup(msg){
   const opt=(k,v,l)=>`<button class="chip${String(cfg[k])===String(v)?' on':''}" data-k="${k}" data-v="${v}">${l}</button>`;
   const h=S.hist.slice(-5).reverse(),srcName=SRCS.find(x=>x[0]===cfg.src)[1];
   const chTxt=[...cfg.chs].sort().map(c=>'chương '+c).join(', ');
-  $('#quiz').innerHTML=`<h1>Trắc nghiệm</h1><p class="lead">Làm theo 3 bước bên dưới rồi bấm <b>Bắt đầu</b>.</p>
+  const sv=loadSes(),svA=sv?sv.ans.filter(x=>x!=null).length:0;
+  $('#quiz').innerHTML=`<h1>Trắc nghiệm</h1>${sv?`<div class="resume"><div><b>Bạn đang làm dở một bài ${sv.mode==='thi'?'thi thử':'luyện tập'}</b><span class="mini">Đã làm ${svA}/${sv.qs.length} câu · đang ở câu ${(sv.i|0)+1}${sv.lim?' · còn '+Math.max(0,Math.ceil((sv.lim-(sv.el||0))/60))+' phút':''}</span></div><div class="row"><button class="btn pri" id="resume">Làm tiếp →</button><button class="btn" id="discard">Bỏ bài này, làm mới</button></div></div>`:''}<p class="lead">Làm theo 3 bước bên dưới rồi bấm <b>Bắt đầu</b>${sv?' (bài đang làm dở sẽ bị thay bằng bài mới)':''}.</p>
   <div class="panel" style="margin-top:18px">
   <div class="qstep"><h3><i>1</i>Chọn bộ đề</h3><div class="picks">${srcs}</div></div>
   <div class="qstep"><h3><i>2</i>Chọn chương <span class="row" style="margin-left:auto"><button class="lnk" id="chall">Chọn hết</button><button class="lnk" id="chnone">Bỏ hết</button></span></h3>
@@ -559,11 +567,13 @@ $('#quiz').addEventListener('click',e=>{
   else if(t.dataset.ch){const c=+t.dataset.ch;cfg.chs.has(c)?cfg.chs.delete(c):cfg.chs.add(c);renderSetup()}
   else if(t.dataset.k){let v=t.dataset.v;if(t.dataset.k==='n'&&v!=='all')v=+v;if(t.dataset.k==='shuf')v=v==='true';cfg[t.dataset.k]=v;renderSetup()}
   else if(t.id==='go')startQuiz();
+  else if(t.id==='resume')resumeSes();
+  else if(t.id==='discard'){try{localStorage.removeItem(SKEY)}catch(e){}renderSetup()}
   else if(t.id==='clr'){if(t.dataset.sure){S.st={};S.hist=[];save();renderSetup()}else{t.dataset.sure=1;t.textContent='Bấm lần nữa để xóa hết'}}
   else if(t.dataset.o!=null)choose(+t.dataset.o);
-  else if(t.dataset.j!=null){ses.i=+t.dataset.j;renderQ()}
-  else if(t.id==='prev'){ses.i--;renderQ()}
-  else if(t.id==='next'){ses.i++;renderQ()}
+  else if(t.dataset.j!=null){ses.i=+t.dataset.j;renderQ();saveSes()}
+  else if(t.id==='prev'){ses.i--;renderQ();saveSes()}
+  else if(t.id==='next'){ses.i++;renderQ();saveSes()}
   else if(t.id==='submit')finish();
   else if(t.id==='again')startQuiz();
   else if(t.id==='redo'){cfg.wrong=true;startQuiz()}
@@ -575,9 +585,9 @@ function startQuiz(){
   if(cfg.n!=='all')p=p.slice(0,cfg.n);
   ses={qs:p.map(q=>({id:q.id,ord:cfg.shuf&&!q.o.some(o=>NOSHUF.test(o))?shuffle([...q.o.keys()]):[...q.o.keys()]})),ans:p.map(()=>null),i:0,mode:cfg.mode,t0:Date.now(),lim:cfg.mode==='thi'?p.length*60:0,done:false};
   clearInterval(tick);if(ses.lim)tick=setInterval(timer,1000);
-  showView('trac-nghiem');scrollTo(0,0);renderQ();
+  showView('trac-nghiem');scrollTo(0,0);renderQ();saveSes();
 }
-function timer(){if(!ses||ses.done){clearInterval(tick);return}const left=ses.lim-Math.floor((Date.now()-ses.t0)/1000);const el=$('#tm');if(el)el.textContent='Còn '+(left<0?0:Math.floor(left/60))+':'+String(Math.max(0,left)%60).padStart(2,'0');if(left<=0)finish()}
+function timer(){if(!ses||ses.done){clearInterval(tick);return}const left=ses.lim-Math.floor((Date.now()-ses.t0)/1000);const el=$('#tm');if(el)el.textContent='Còn '+(left<0?0:Math.floor(left/60))+':'+String(Math.max(0,left)%60).padStart(2,'0');if(left<=0)finish();else if(left%5===0)saveSes()}
 function renderQ(){
   const s=ses,it=s.qs[s.i],q=byId[it.id],a=s.ans[s.i],L='ABCD',showAns=s.mode==='luyen'&&a!=null;
   const opts=it.ord.map((oi,k)=>{let c='opt';if(showAns){if(oi===q.a)c+=' right';else if(oi===a)c+=' wrong'}else if(a===oi)c+=' pick';
@@ -592,9 +602,9 @@ function renderQ(){
   <div class="dots">${dots}</div></div>`;
   if(s.lim)timer();
 }
-function choose(oi){const s=ses;if(!s||s.done)return;if(s.mode==='luyen'){if(s.ans[s.i]!=null)return;s.ans[s.i]=oi;mark(s.qs[s.i].id,oi===byId[s.qs[s.i].id].a);save()}else s.ans[s.i]=oi;renderQ()}
+function choose(oi){const s=ses;if(!s||s.done)return;if(s.mode==='luyen'){if(s.ans[s.i]!=null)return;s.ans[s.i]=oi;mark(s.qs[s.i].id,oi===byId[s.qs[s.i].id].a);save()}else s.ans[s.i]=oi;renderQ();saveSes()}
 function finish(){
-  const s=ses;if(!s||s.done)return;s.done=true;clearInterval(tick);
+  const s=ses;if(!s||s.done)return;s.done=true;clearInterval(tick);saveSes();
   if(s.mode==='thi')s.qs.forEach((x,j)=>{if(s.ans[j]!=null)mark(x.id,s.ans[j]===byId[x.id].a)});
   const n=s.qs.length,r=s.qs.filter((x,j)=>s.ans[j]===byId[x.id].a).length,sec=Math.round((Date.now()-s.t0)/1000);
   S.hist.push({d:Date.now(),s:r,n});if(S.hist.length>50)S.hist=S.hist.slice(-50);save();
