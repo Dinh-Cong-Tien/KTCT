@@ -428,6 +428,7 @@ try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='obje
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const mark=(id,ok)=>{const s=S.st[id]||(S.st[id]={r:0,w:0,l:null});ok?s.r++:s.w++;s.l=ok?1:0};
 const wrongIds=()=>QS.filter(q=>S.st[q.id]&&S.st[q.id].l===0).map(q=>q.id);
+const newBtn=ch=>{const qs=QS.filter(q=>q.ch===ch),d=qs.filter(q=>S.st[q.id]).length,n=qs.length-d;return d&&n?`<button class="btn pri" data-quiz="${ch}" data-fresh="1">Làm tiếp ${n} câu chưa làm</button>`:''};
 const chOk=ch=>{const qs=QS.filter(q=>q.ch===ch);return [qs.filter(q=>S.st[q.id]&&S.st[q.id].r>0).length,qs.length]};
 
 /* Tách nội dung chương thành tiêu đề + các mục */
@@ -457,9 +458,10 @@ function renderHome(){
   $('#tools').innerHTML=[['#cong-thuc','Công thức','Toàn bộ công thức chương 2 – 3 và máy tính kiểm tra đáp số.','14'],['#bai-tap','Bài tập','Bài tính toán có lời giải từng bước, xếp theo dạng.',BT.length],['#trac-nghiem','Trắc nghiệm','Luyện tập hoặc thi thử có đồng hồ: '+NGV+' câu đề thầy cô, '+NBK+' câu bộ 689.',QS.length],['#the-nho','Thẻ nhớ','Lật thẻ để học thuộc khái niệm và từ khóa.',FC.length]]
     .map(t=>`<a class="tool" href="${t[0]}"><em>${t[3]}</em><b>${t[1]}</b><span>${t[2]}</span></a>`).join('');
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-quiz]');if(!b)return;cfg.chs=new Set([+b.dataset.quiz]);cfg.src='all';cfg.wrong=false;ses=null;if(location.hash==='#trac-nghiem')route();else location.hash='trac-nghiem'});
-$('#quick').onclick=()=>{cfg.chs=new Set([2,3]);cfg.n=20;cfg.mode='thi';cfg.src='all';cfg.wrong=false;startQuiz()};
-$('#quickgv').onclick=()=>{cfg.chs=new Set([2,3,4,5,6]);cfg.n=40;cfg.mode='thi';cfg.src='gv';cfg.wrong=false;startQuiz()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-quiz]');if(!b)return;cfg.chs=new Set([+b.dataset.quiz]);cfg.src='all';cfg.wrong=false;cfg.fresh=!!b.dataset.fresh;if(ses&&!ses.done)saveSes();ses=null;clearInterval(tick);if(cfg.fresh){cfg.n='all';startQuiz();return}skipAuto=true;if(location.hash==='#trac-nghiem')route();else location.hash='trac-nghiem'});
+let skipAuto=false;
+$('#quick').onclick=()=>{cfg.chs=new Set([2,3]);cfg.n=20;cfg.mode='thi';cfg.src='all';cfg.wrong=false;cfg.fresh=false;startQuiz()};
+$('#quickgv').onclick=()=>{cfg.chs=new Set([2,3,4,5,6]);cfg.n=40;cfg.mode='thi';cfg.src='gv';cfg.wrong=false;cfg.fresh=false;startQuiz()};
 
 /* ---------- Lý thuyết ---------- */
 let spy=null,curCh=2;
@@ -473,7 +475,7 @@ function renderTheory(ch){
     <div class="row"><button class="btn${rd?'':' pri'}" data-read="${ch}">${rd?'✓ Đã ôn xong':'Đánh dấu đã ôn xong'}</button><button class="btn" data-quiz="${ch}">Trắc nghiệm</button></div>`;
   $('#toc').innerHTML=`<p class="tt">Mục lục</p><p class="pg mini" id="tpg"></p><ol>${p.secs.map((s,i)=>`<li><button data-go="${s.id}"><i>${i+1}</i><span>${esc(s.name)}</span></button></li>`).join('')}</ol>`;
   $('#tbody').innerHTML=p.secs.map((s,i)=>`<section class="sec" id="${s.id}"><div class="sec-h"><span class="num">${i+1}</span><div>${s.code?`<small>Mục ${esc(s.code)}</small>`:''}<h3>${esc(s.name)}</h3></div></div>${s.html}</section>`).join('')
-   +`<div class="endbox"><h3>Hết chương ${ch}</h3><p class="mini" style="margin:0 0 12px">Kiểm tra lại bằng trắc nghiệm trước khi sang chương tiếp theo.</p><div class="row"><button class="btn${rd?'':' pri'}" data-read="${ch}">${rd?'✓ Đã ôn xong':'Đánh dấu đã ôn xong'}</button><button class="btn" data-quiz="${ch}">Làm trắc nghiệm chương ${ch}</button>${ch<6?`<a class="btn" href="#chuong-${ch+1}">Chương ${ch+1} →</a>`:''}</div></div>`;
+   +`<div class="endbox"><h3>Hết chương ${ch}</h3><p class="mini" style="margin:0 0 12px">Kiểm tra lại bằng trắc nghiệm trước khi sang chương tiếp theo.</p><div class="row"><button class="btn${rd?'':' pri'}" data-read="${ch}">${rd?'✓ Đã ôn xong':'Đánh dấu đã ôn xong'}</button>${newBtn(ch)}<button class="btn" data-quiz="${ch}">Làm trắc nghiệm chương ${ch}</button>${ch<6?`<a class="btn" href="#chuong-${ch+1}">Chương ${ch+1} →</a>`:''}</div></div>`;
   setupSpy(p.secs.length);
 }
 function setupSpy(total){
@@ -514,7 +516,7 @@ $('#openall').onclick=e=>{const ds=$$('#btlist details'),open=!ds.every(d=>d.ope
 renderBT();
 
 /* ---------- Trắc nghiệm ---------- */
-const cfg={src:'all',chs:new Set([2,3]),n:20,mode:'luyen',wrong:false,shuf:true};
+const cfg={src:'all',chs:new Set([2,3]),n:20,mode:'luyen',wrong:false,fresh:false,shuf:true};
 let ses=null,tick=null;
 const SKEY=KEY+'-ses';
 function saveSes(){try{if(ses&&!ses.done){const o=Object.assign({},ses,{el:Math.floor((Date.now()-ses.t0)/1000),cfg:Object.assign({},cfg,{chs:[...cfg.chs]})});localStorage.setItem(SKEY,JSON.stringify(o))}else localStorage.removeItem(SKEY)}catch(e){}}
@@ -525,13 +527,14 @@ addEventListener('pagehide',saveSes);document.addEventListener('visibilitychange
 const NOSHUF=/^(Cả |Tất cả|Không có|Cả hai|Các phương án|[a-d]\s*(và|,)\s*[a-d])/i;
 const SRCS=[['gv','Đề thầy cô','Đề thầy cô phát, sát đề thi nhất.',q=>q.gv],['bk','Bộ 689 câu','Bộ đề sưu tầm, đã lọc bỏ phần không học.',q=>q.bk],['tu','Câu tự soạn','Soạn từ slide, có giải thích chi tiết.',q=>!q.gv&&!q.bk],['all','Trộn tất cả','Lấy ngẫu nhiên từ cả ba bộ đề.',q=>true]];
 const inSrc=q=>SRCS.find(x=>x[0]===cfg.src)[3](q);
-function poolFor(){let p=QS.filter(q=>inSrc(q)&&cfg.chs.has(q.ch));if(cfg.wrong){const w=new Set(wrongIds());p=p.filter(q=>w.has(q.id))}return p}
+function poolFor(){let p=QS.filter(q=>inSrc(q)&&cfg.chs.has(q.ch));if(cfg.wrong){const w=new Set(wrongIds());p=p.filter(q=>w.has(q.id))}else if(cfg.fresh)p=p.filter(q=>!S.st[q.id]);return p}
 function fixChs(fill){const has=c=>QS.some(q=>q.ch===c&&inSrc(q));[...cfg.chs].forEach(c=>{if(!has(c))cfg.chs.delete(c)});if(fill&&!cfg.chs.size)[2,3,4,5,6].forEach(c=>{if(has(c))cfg.chs.add(c)})}
 function renderSetup(msg){
   clearInterval(tick);fixChs();
   const p=poolFor().length,take=cfg.n==='all'?p:Math.min(p,cfg.n);
   const cnt=c=>QS.filter(q=>q.ch===c&&inSrc(q)).length;
   const nW=wrongIds().filter(id=>inSrc(byId[id])&&cfg.chs.has(byId[id].ch)).length;
+  const sel=QS.filter(q=>inSrc(q)&&cfg.chs.has(q.ch)),nD=sel.filter(q=>S.st[q.id]).length,nN=sel.length-nD;
   const srcs=SRCS.map(([k,t,d,f])=>`<button class="pick${cfg.src===k?' on':''}" data-src="${k}"><b>${t}</b><em>${QS.filter(f).length} câu</em><span>${d}</span></button>`).join('');
   const chs=[2,3,4,5,6].map(c=>{const n=cnt(c);return n?`<button class="chip${cfg.chs.has(c)?' on':''}" data-ch="${c}">Chương ${c} <small>${n}</small></button>`:''}).join('');
   const opt=(k,v,l)=>`<button class="chip${String(cfg[k])===String(v)?' on':''}" data-k="${k}" data-v="${v}">${l}</button>`;
@@ -543,6 +546,7 @@ function renderSetup(msg){
   <div class="qstep"><h3><i>1</i>Chọn bộ đề</h3><div class="picks">${srcs}</div></div>
   <div class="qstep"><h3><i>2</i>Chọn chương <span class="row" style="margin-left:auto"><button class="lnk" id="chall">Chọn hết</button><button class="lnk" id="chnone">Bỏ hết</button></span></h3>
     <div class="chips">${chs}</div>
+    ${nD||cfg.fresh?`<button class="tg${cfg.fresh?' on':''}" id="fresh">${cfg.fresh?'☑':'☐'} Làm tiếp những câu chưa làm lần nào (còn ${nN} câu · đã làm ${nD})</button>`:''}
     ${nW||cfg.wrong?`<button class="tg${cfg.wrong?' on':''}" id="wrong">${cfg.wrong?'☑':'☐'} Chỉ làm lại những câu mình từng làm sai (${nW} câu)</button>`:''}</div>
   <div class="qstep"><h3><i>3</i>Chọn cách làm</h3>
     <div class="picks two">
@@ -552,7 +556,7 @@ function renderSetup(msg){
     <div class="frow" style="margin-top:14px"><b>Số câu</b><div class="chips">${opt('n',10,'10')}${opt('n',20,'20')}${opt('n',30,'30')}${opt('n',40,'40')}${opt('n','all','Tất cả')}</div></div>
     <button class="tg${cfg.shuf?' on':''}" id="shuf">${cfg.shuf?'☑':'☐'} Xáo trộn thứ tự đáp án A, B, C, D</button></div>
   ${msg?`<p class="fb n">${esc(msg)}</p>`:''}
-  <div class="ready"><div><b>${p?'Sẵn sàng: '+take+' câu':'Chưa có câu nào'}</b><span class="mini">${p?`${srcName} · ${chTxt}${cfg.wrong?' · chỉ câu từng sai':''} · ${cfg.mode==='thi'?'Thi thử, '+take+' phút':'Luyện tập'}`:(cfg.chs.size?'Hãy chọn thêm chương hoặc đổi bộ đề.':'Hãy chọn ít nhất một chương ở bước 2.')}</span></div>
+  <div class="ready"><div><b>${p?'Sẵn sàng: '+take+' câu':'Chưa có câu nào'}</b><span class="mini">${p?`${srcName} · ${chTxt}${cfg.wrong?' · chỉ câu từng sai':cfg.fresh?' · chỉ câu chưa làm':''} · ${cfg.mode==='thi'?'Thi thử, '+take+' phút':'Luyện tập'}`:(cfg.chs.size?'Hãy chọn thêm chương hoặc đổi bộ đề.':'Hãy chọn ít nhất một chương ở bước 2.')}</span></div>
     <button class="btn pri big" id="go"${p?'':' disabled'}>Bắt đầu →</button></div>
   <p class="mini" style="margin:12px 0 0">Phím tắt khi làm bài: 1–4 hoặc A–D để chọn đáp án, ← → để chuyển câu.</p>
   ${h.length?`<p class="hist">Lần làm gần đây: ${h.map(x=>`${x.s}/${x.n} (${new Date(x.d).toLocaleDateString('vi-VN')})`).join(' · ')} <button class="lnk" id="clr">Xóa lịch sử</button></p>`:''}</div>`;
@@ -562,7 +566,8 @@ $('#quiz').addEventListener('click',e=>{
   if(t.dataset.src){cfg.src=t.dataset.src;fixChs(1);renderSetup()}
   else if(t.id==='chall'){[2,3,4,5,6].forEach(c=>cfg.chs.add(c));fixChs();renderSetup()}
   else if(t.id==='chnone'){cfg.chs.clear();renderSetup()}
-  else if(t.id==='wrong'){cfg.wrong=!cfg.wrong;renderSetup()}
+  else if(t.id==='wrong'){cfg.wrong=!cfg.wrong;if(cfg.wrong)cfg.fresh=false;renderSetup()}
+  else if(t.id==='fresh'){cfg.fresh=!cfg.fresh;if(cfg.fresh)cfg.wrong=false;renderSetup()}
   else if(t.id==='shuf'){cfg.shuf=!cfg.shuf;renderSetup()}
   else if(t.dataset.ch){const c=+t.dataset.ch;cfg.chs.has(c)?cfg.chs.delete(c):cfg.chs.add(c);renderSetup()}
   else if(t.dataset.k){let v=t.dataset.v;if(t.dataset.k==='n'&&v!=='all')v=+v;if(t.dataset.k==='shuf')v=v==='true';cfg[t.dataset.k]=v;renderSetup()}
@@ -577,7 +582,7 @@ $('#quiz').addEventListener('click',e=>{
   else if(t.id==='next'){ses.i++;renderQ();saveSes()}
   else if(t.id==='submit')finish();
   else if(t.id==='again')startQuiz();
-  else if(t.id==='redo'){cfg.wrong=true;startQuiz()}
+  else if(t.id==='redo'){cfg.wrong=true;cfg.fresh=false;startQuiz()}
   else if(t.id==='setup'){ses=null;cfg.wrong=false;renderSetup()}
 });
 function startQuiz(){
@@ -649,7 +654,7 @@ function showView(h){const id=VIEWS[h]||'v-ly-thuyet',nk=VIEWS[h]?h:'ly-thuyet';
 function route(){
   let h=location.hash.slice(1);const m=/^chuong-([2-6])$/.exec(h);if(!m&&!VIEWS[h])h='tong-quan';
   showView(h);scrollTo(0,0);
-  if(m)renderTheory(+m[1]);else if(h==='tong-quan')renderHome();else if(h==='trac-nghiem'){if(ses&&!ses.done)renderQ();else if(!ses){if(loadSes())resumeSes();else renderSetup()}}else if(h==='the-nho')renderFlash();
+  if(m)renderTheory(+m[1]);else if(h==='tong-quan')renderHome();else if(h==='trac-nghiem'){if(ses&&!ses.done)renderQ();else if(!ses){if(!skipAuto&&loadSes())resumeSes();else renderSetup()}skipAuto=false}else if(h==='the-nho')renderFlash();
 }
 if(S.lastCh)$('#navlt').href='#chuong-'+S.lastCh;
 /* ---------- Giữ máy chủ run.bat chạy khi còn mở tab, tự tắt khi đóng hết ---------- */
