@@ -161,8 +161,8 @@ THEORY.ch2 = `
 
 <h3 id="c2-qlltt">Quy luật lưu thông tiền tệ</h3>
 <p>Quy định <b>số lượng tiền cần thiết cho lưu thông</b> hàng hóa trong mỗi thời kỳ.</p>
-<p>Khi tiền chỉ làm phương tiện lưu thông: <span class="f big">M = P·Q / V</span></p><ul class="pts"><li>M: lượng tiền cần thiết</li><li>P: mức giá</li><li>Q: khối lượng hàng hóa</li><li>V: số vòng quay trung bình của tiền</li></ul>
-<p>Khi tiền còn làm phương tiện thanh toán: <span class="f big">M = [P·Q − (G1 + G2) + G3] / V</span></p><ul class="pts"><li>G1: tổng giá cả hàng bán chịu</li><li>G2: tổng giá cả khấu trừ cho nhau</li><li>G3: tổng giá cả đến kỳ thanh toán</li></ul>
+<p>Khi tiền chỉ làm phương tiện lưu thông: <span class="f big">M = <span class="frac"><span>P · Q</span><span>V</span></span></span></p><ul class="pts"><li>M: lượng tiền cần thiết</li><li>P: mức giá</li><li>Q: khối lượng hàng hóa</li><li>V: số vòng quay trung bình của tiền</li></ul>
+<p>Khi tiền còn làm phương tiện thanh toán: <span class="f big">M = <span class="frac"><span>P · Q − (G<sub>1</sub> + G<sub>2</sub>) + G<sub>3</sub></span><span>V</span></span></span></p><ul class="pts"><li>G<sub>1</sub>: tổng giá cả hàng bán chịu</li><li>G<sub>2</sub>: tổng giá cả khấu trừ cho nhau</li><li>G<sub>3</sub>: tổng giá cả đến kỳ thanh toán</li></ul>
 <div class="box key"><b>Ghi nhớ</b>Lượng tiền cần thiết <b>tỷ lệ thuận</b> với tổng giá cả hàng hóa (P·Q) và <b>tỷ lệ nghịch</b> với tốc độ lưu thông (V). Tiền giấy phát hành vượt quá lượng cần thiết → <b>lạm phát</b>.</div>
 
 <h3 id="c2-qlct">Quy luật cạnh tranh</h3>
@@ -242,20 +242,20 @@ THEORY.ch3 = `
 <tr><td>1. Lưu thông: T – H</td><td>Tư bản tiền tệ</td><td>Mua TLSX và SLĐ (chuẩn bị điều kiện sản xuất m)</td></tr>
 <tr><td>2. Sản xuất: H … SX … H'</td><td>Tư bản sản xuất</td><td>Sản xuất ra giá trị thặng dư</td></tr>
 <tr><td>3. Lưu thông: H' – T'</td><td>Tư bản hàng hóa</td><td>Thực hiện giá trị (và m)</td></tr></tbody></table>
-<p><b>Chu chuyển tư bản</b>: tuần hoàn tư bản xét với tư cách là quá trình <b>định kỳ, thường xuyên lặp lại</b> và đổi mới theo thời gian. Số vòng chu chuyển: <span class="f">n = CH / ch</span> (CH: thời gian 1 năm; ch: thời gian 1 vòng). Thời gian chu chuyển = thời gian sản xuất + thời gian lưu thông.</p>
+<p><b>Chu chuyển tư bản</b>: tuần hoàn tư bản xét với tư cách là quá trình <b>định kỳ, thường xuyên lặp lại</b> và đổi mới theo thời gian. Số vòng chu chuyển: <span class="f">n = <span class="frac"><span>CH</span><span>ch</span></span></span> (CH: thời gian 1 năm; ch: thời gian 1 vòng). Thời gian chu chuyển = thời gian sản xuất + thời gian lưu thông.</p>
 <h4>Tư bản cố định và tư bản lưu động</h4>
 <p>Căn cứ: <b>phương thức chu chuyển giá trị</b> của tư bản sản xuất vào sản phẩm.</p>
-<ul><li><b>Tư bản cố định (c1)</b>: tư liệu lao động (nhà xưởng, máy móc) — tham gia <b>toàn bộ</b> vào sản xuất nhưng giá trị chuyển <b>dần từng phần</b> theo mức hao mòn. Có <b>hao mòn hữu hình</b> (do sử dụng, tự nhiên) và <b>hao mòn vô hình</b> (do tiến bộ kỹ thuật làm máy cũ mất giá).</li>
-<li><b>Tư bản lưu động (c2 + v)</b>: nguyên, nhiên, vật liệu, vật liệu phụ và <b>sức lao động</b> — giá trị chuyển <b>một lần, toàn phần</b> vào sản phẩm sau mỗi quá trình sản xuất.</li></ul>
-<div class="cross"><div class="h"></div><div class="h">c1 (nhà xưởng, máy móc)</div><div class="h">c2 (nguyên nhiên vật liệu)</div><div class="h">v (sức lao động)</div>
+<ul><li><b>Tư bản cố định (c<sub>1</sub>)</b>: tư liệu lao động (nhà xưởng, máy móc) — tham gia <b>toàn bộ</b> vào sản xuất nhưng giá trị chuyển <b>dần từng phần</b> theo mức hao mòn. Có <b>hao mòn hữu hình</b> (do sử dụng, tự nhiên) và <b>hao mòn vô hình</b> (do tiến bộ kỹ thuật làm máy cũ mất giá).</li>
+<li><b>Tư bản lưu động (c<sub>2</sub> + v)</b>: nguyên, nhiên, vật liệu, vật liệu phụ và <b>sức lao động</b> — giá trị chuyển <b>một lần, toàn phần</b> vào sản phẩm sau mỗi quá trình sản xuất.</li></ul>
+<div class="cross"><div class="h"></div><div class="h">c<sub>1</sub> (nhà xưởng, máy móc)</div><div class="h">c<sub>2</sub> (nguyên nhiên vật liệu)</div><div class="h">v (sức lao động)</div>
 <div class="h">Theo vai trò tạo m</div><div class="a">Bất biến (c)</div><div class="a">Bất biến (c)</div><div class="b">Khả biến (v)</div>
 <div class="h">Theo cách chu chuyển</div><div class="c">Cố định</div><div class="d">Lưu động</div><div class="d">Lưu động</div></div>
-<div class="box tip"><b>Công thức giải bài tập</b><ul class="pts"><li>TB cố định = c1</li><li>TB lưu động = c2 + v</li><li>TB bất biến = c1 + c2</li><li>TB khả biến = v</li></ul><p>Tư bản ứng trước = c1 + c2 + v.</p></div>
-<div class="box trap"><b>Hay nhầm</b>Nguyên liệu (c2) là tư bản <b>bất biến</b> nhưng lại là tư bản <b>lưu động</b>. Sức lao động (v) vừa <b>khả biến</b> vừa <b>lưu động</b>. Hai cách chia có căn cứ khác nhau.</div>
+<div class="box tip"><b>Công thức giải bài tập</b><ul class="pts"><li>TB cố định = c<sub>1</sub></li><li>TB lưu động = c<sub>2</sub> + v</li><li>TB bất biến = c<sub>1</sub> + c<sub>2</sub></li><li>TB khả biến = v</li></ul><p>Tư bản ứng trước = c<sub>1</sub> + c<sub>2</sub> + v.</p></div>
+<div class="box trap"><b>Hay nhầm</b>Nguyên liệu (c<sub>2</sub>) là tư bản <b>bất biến</b> nhưng lại là tư bản <b>lưu động</b>. Sức lao động (v) vừa <b>khả biến</b> vừa <b>lưu động</b>. Hai cách chia có căn cứ khác nhau.</div>
 
 <h3 id="c3-bc">3.1.2. Bản chất của giá trị thặng dư: m' và M</h3>
 <p><b>Tỷ suất giá trị thặng dư (m')</b>: tỷ lệ phần trăm giữa giá trị thặng dư và tư bản khả biến để sản xuất ra nó. Phản ánh <b>trình độ bóc lột</b>.</p>
-<p class="f big center">m' = m / v × 100% = t' / t × 100%</p>
+<p class="f big center">m' = <span class="frac"><span>m</span><span>v</span></span> × 100% = <span class="frac"><span>t'</span><span>t</span></span> × 100%</p>
 <p><b>Khối lượng giá trị thặng dư (M)</b>: lượng giá trị thặng dư bằng tiền nhà tư bản thu được. Phản ánh <b>quy mô bóc lột</b>.</p>
 <p class="f big center">M = m' · V</p>
 <p>(V: tổng tư bản khả biến = tiền công 1 người × số công nhân)</p>
@@ -289,7 +289,7 @@ THEORY.ch3 = `
 <ol><li>Trình độ khai thác sức lao động (tăng m').</li><li>Năng suất lao động xã hội.</li><li>Sử dụng hiệu quả máy móc (chênh lệch giữa tư bản sử dụng và tư bản tiêu dùng).</li><li>Đại lượng tư bản ứng trước.</li></ol>
 <h4>3 hệ quả của tích lũy tư bản</h4>
 <ol><li>Làm tăng <b>cấu tạo hữu cơ tư bản (c/v)</b>.</li><li>Làm tăng <b>tích tụ và tập trung</b> tư bản.</li><li>Làm tăng <b>chênh lệch thu nhập</b> giữa nhà tư bản và người lao động làm thuê, cả tuyệt đối lẫn tương đối.</li></ol>
-<p><b>Cấu tạo hữu cơ (c/v)</b>: cấu tạo giá trị được quyết định bởi cấu tạo kỹ thuật và phản ánh sự biến đổi của cấu tạo kỹ thuật. (Cấu tạo kỹ thuật = tỷ lệ số lượng TLSX / số lượng sức lao động sử dụng TLSX đó.)</p>
+<p><b>Cấu tạo hữu cơ (c/v)</b>: cấu tạo giá trị được quyết định bởi cấu tạo kỹ thuật và phản ánh sự biến đổi của cấu tạo kỹ thuật. (Cấu tạo kỹ thuật = tỷ lệ giữa số lượng TLSX và số lượng sức lao động sử dụng TLSX đó.)</p>
 <table class="stack"><thead><tr><th></th><th>Tích tụ tư bản</th><th>Tập trung tư bản</th></tr></thead><tbody>
 <tr><td>Khái niệm</td><td>Tăng quy mô tư bản cá biệt bằng <b>tư bản hóa giá trị thặng dư</b></td><td>Tăng quy mô tư bản cá biệt bằng <b>hợp nhất</b> các tư bản cá biệt có sẵn</td></tr>
 <tr><td>Nguồn</td><td>Giá trị thặng dư</td><td>Tư bản đã có sẵn</td></tr>
@@ -305,7 +305,7 @@ THEORY.ch3 = `
 <p><b>Lợi nhuận (p)</b>: khoản chênh lệch giữa giá trị hàng hóa và chi phí sản xuất. <b>Lợi nhuận là hình thái chuyển hóa của giá trị thặng dư</b>, được quan niệm là <b>con đẻ của toàn bộ tư bản ứng trước</b>: <span class="f">G = k + p</span>.</p>
 <div class="box trap"><b>Hay nhầm</b>Lợi nhuận <b>che giấu</b> bản chất bóc lột vì nó được xem là do toàn bộ tư bản (cả c) đẻ ra, trong khi thực chất chỉ v tạo ra m. Nếu bán đúng giá trị thì <b>p = m</b>.</div>
 <h4>Tỷ suất lợi nhuận (p')</h4>
-<p class="f big center">p' = p / (c + v) × 100%</p>
+<p class="f big center">p' = <span class="frac"><span>p</span><span>c + v</span></span> × 100%</p>
 <table class="stack"><thead><tr><th></th><th>m'</th><th>p'</th></tr></thead><tbody>
 <tr><td>Về chất</td><td>Phản ánh <b>mức độ bóc lột</b> lao động làm thuê</td><td>Phản ánh <b>mức doanh lợi</b> của tư bản ứng trước</td></tr>
 <tr><td>Về lượng</td><td colspan="2"><b>m' &gt; p'</b> (vì c &gt; 0)</td></tr></tbody></table>
@@ -314,7 +314,7 @@ THEORY.ch3 = `
 
 <h3 id="c3-lnbq">3.3.1.4. Lợi nhuận bình quân và giá cả sản xuất</h3>
 <p>Do <b>cạnh tranh giữa các ngành</b> (tư bản tự do di chuyển từ ngành p' thấp sang ngành p' cao) → p' các ngành dần bằng nhau → hình thành <b>tỷ suất lợi nhuận bình quân</b>.</p>
-<p class="f big center"><span class="ob">p'</span> = Σm / Σ(c + v) × 100% &nbsp;·&nbsp; <span class="ob">p</span> = <span class="ob">p'</span> × K</p>
+<p class="f big center"><span class="ob">p'</span> = <span class="frac"><span>Σm</span><span>Σ(c + v)</span></span> × 100% &nbsp;·&nbsp; <span class="ob">p</span> = <span class="ob">p'</span> × K</p>
 <p><b>Lợi nhuận bình quân</b>: số lợi nhuận bằng nhau của những tư bản bằng nhau đầu tư vào các ngành khác nhau. Khi đó giá trị hàng hóa chuyển hóa thành <b>giá cả sản xuất</b>: <span class="f">Giá cả sản xuất = k + <span class="ob">p</span></span>. Quy luật giá trị lúc này biểu hiện thành <b>quy luật giá cả sản xuất</b>.</p>
 
 <h3 id="c3-lntn">3.3.1.5. Lợi nhuận thương nghiệp</h3>
@@ -322,7 +322,7 @@ THEORY.ch3 = `
 
 <h3 id="c3-lt">3.3.2. Lợi tức</h3>
 <p><b>Tư bản cho vay</b>: tư bản tiền tệ mà người chủ nhường cho người khác sử dụng trong một thời gian để nhận số lời — gọi là <b>lợi tức (z)</b>. Công thức vận động: <span class="f">T – T'</span>.</p>
-<p><b>Lợi tức</b> là một phần của lợi nhuận bình quân mà người đi vay trả cho người cho vay. Tỷ suất lợi tức: <span class="f">z' = z / TB cho vay × 100%</span>, với <b>0 &lt; z' &lt; <span class="ob">p'</span></b>.</p>
+<p><b>Lợi tức</b> là một phần của lợi nhuận bình quân mà người đi vay trả cho người cho vay. Tỷ suất lợi tức: <span class="f">z' = <span class="frac"><span>z</span><span>TB cho vay</span></span> × 100%</span>, với <b>0 &lt; z' &lt; <span class="ob">p'</span></b>.</p>
 <p class="lh"><b>Đặc điểm tư bản cho vay</b>:</p><ol class="pts"><li>Quyền sử dụng <b>tách khỏi</b> quyền sở hữu</li><li>Là <b>hàng hóa đặc biệt</b> (người bán không mất quyền sở hữu, người mua chỉ được quyền sử dụng; giá cả do GTSD quyết định chứ không do giá trị)</li><li>Là hình thái tư bản <b>phiến diện nhất</b> nhưng được <b>sùng bái nhất</b> (T – T' như tiền tự đẻ ra tiền)</li></ol>
 
 <h3 id="c3-dt">3.3.3. Địa tô tư bản chủ nghĩa</h3>
@@ -332,7 +332,7 @@ THEORY.ch3 = `
 <tr><td>Địa tô chênh lệch II</td><td>Ruộng đất được <b>thâm canh</b></td><td>Đầu tư thêm tư bản, cải tạo đất → tăng năng suất</td></tr>
 <tr><td>Địa tô tuyệt đối</td><td><b>Mọi</b> ruộng đất, kể cả xấu nhất</td><td>Độc quyền tư hữu ruộng đất + cấu tạo hữu cơ trong nông nghiệp thấp hơn công nghiệp → giá trị nông sản &gt; giá cả sản xuất chung</td></tr></tbody></table>
 <p><b>Giá cả ruộng đất</b> là địa tô tư bản hóa, phụ thuộc mức địa tô hằng năm và tỷ suất lợi tức gửi ngân hàng:</p>
-<p class="f big center">Giá đất = Địa tô / Tỷ suất lợi tức nhận gửi ngân hàng</p>
+<p class="f big center">Giá cả đất đai = <span class="frac w"><span>Địa tô (R)</span><span>Tỷ suất lợi tức nhận gửi ngân hàng (i)</span></span></p>
 <div class="box tip"><b>Mẹo nhớ</b><ul class="pts"><li>Tư bản công nghiệp → <b>lợi nhuận</b></li><li>Tư bản thương nghiệp → <b>lợi nhuận thương nghiệp</b></li><li>Tư bản cho vay → <b>lợi tức</b></li><li>Tư bản kinh doanh nông nghiệp trả cho địa chủ → <b>địa tô</b></li></ul><p>Tất cả đều là <b>hình thức biểu hiện của giá trị thặng dư</b>.</p></div>
 `;
 
