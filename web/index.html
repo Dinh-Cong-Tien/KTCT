@@ -409,6 +409,7 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const seedShuf=(a,k)=>{let h=2166136261;for(const c of k)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;for(let i=a.length-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;h=(h^(h>>>13))>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const CHN={2:'Hàng hóa, thị trường và các chủ thể',3:'Giá trị thặng dư',4:'Cạnh tranh và độc quyền',5:'KTTT định hướng XHCN',6:'CNH, HĐH và hội nhập'};
@@ -428,7 +429,7 @@ try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='obje
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const mark=(id,ok)=>{const s=S.st[id]||(S.st[id]={r:0,w:0,l:null});ok?s.r++:s.w++;s.l=ok?1:0};
 const wrongIds=()=>QS.filter(q=>S.st[q.id]&&S.st[q.id].l===0).map(q=>q.id);
-const newBtn=ch=>{const qs=QS.filter(q=>q.ch===ch),d=qs.filter(q=>S.st[q.id]).length,n=qs.length-d;return d&&n?`<button class="btn pri" data-quiz="${ch}" data-fresh="1">Làm tiếp ${n} câu chưa làm</button>`:''};
+const newBtn=ch=>{const sv=loadSes();if(sv&&sv.qs.some(x=>byId[x.id].ch===ch))return `<button class="btn pri" data-quiz="${ch}" data-resume="1">Làm tiếp bài đang dở (đã làm ${sv.ans.filter(x=>x!=null).length}/${sv.qs.length})</button>`;const qs=QS.filter(q=>q.ch===ch),d=qs.filter(q=>S.st[q.id]).length,n=qs.length-d;return d&&n?`<button class="btn pri" data-quiz="${ch}" data-fresh="1">Làm tiếp ${n} câu chưa làm</button>`:''};
 const chOk=ch=>{const qs=QS.filter(q=>q.ch===ch);return [qs.filter(q=>S.st[q.id]&&S.st[q.id].r>0).length,qs.length]};
 
 /* Tách nội dung chương thành tiêu đề + các mục */
@@ -458,7 +459,7 @@ function renderHome(){
   $('#tools').innerHTML=[['#cong-thuc','Công thức','Toàn bộ công thức chương 2 – 3 và máy tính kiểm tra đáp số.','14'],['#bai-tap','Bài tập','Bài tính toán có lời giải từng bước, xếp theo dạng.',BT.length],['#trac-nghiem','Trắc nghiệm','Luyện tập hoặc thi thử có đồng hồ: '+NGV+' câu đề thầy cô, '+NBK+' câu bộ 689.',QS.length],['#the-nho','Thẻ nhớ','Lật thẻ để học thuộc khái niệm và từ khóa.',FC.length]]
     .map(t=>`<a class="tool" href="${t[0]}"><em>${t[3]}</em><b>${t[1]}</b><span>${t[2]}</span></a>`).join('');
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-quiz]');if(!b)return;cfg.chs=new Set([+b.dataset.quiz]);cfg.src='all';cfg.wrong=false;cfg.fresh=!!b.dataset.fresh;if(ses&&!ses.done)saveSes();ses=null;clearInterval(tick);if(cfg.fresh){cfg.n='all';startQuiz();return}skipAuto=true;if(location.hash==='#trac-nghiem')route();else location.hash='trac-nghiem'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-quiz]');if(!b)return;if(b.dataset.resume){resumeSes();return}cfg.chs=new Set([+b.dataset.quiz]);cfg.src='all';cfg.wrong=false;cfg.fresh=!!b.dataset.fresh;if(ses&&!ses.done)saveSes();ses=null;clearInterval(tick);if(cfg.fresh){cfg.n='all';startQuiz();return}skipAuto=true;if(location.hash==='#trac-nghiem')route();else location.hash='trac-nghiem'});
 let skipAuto=false;
 $('#quick').onclick=()=>{cfg.chs=new Set([2,3]);cfg.n=20;cfg.mode='thi';cfg.src='all';cfg.wrong=false;cfg.fresh=false;startQuiz()};
 $('#quickgv').onclick=()=>{cfg.chs=new Set([2,3,4,5,6]);cfg.n=40;cfg.mode='thi';cfg.src='gv';cfg.wrong=false;cfg.fresh=false;startQuiz()};
@@ -587,9 +588,9 @@ $('#quiz').addEventListener('click',e=>{
 });
 function startQuiz(){
   if(location.hash!=='#trac-nghiem')history.replaceState(null,'','#trac-nghiem');
-  let p=shuffle(poolFor());if(!p.length){showView('trac-nghiem');renderSetup('Không có câu nào phù hợp. Hãy chọn thêm chương hoặc đổi bộ đề.');return}
+  let p=cfg.fresh?poolFor():shuffle(poolFor());if(!p.length){showView('trac-nghiem');renderSetup('Không có câu nào phù hợp. Hãy chọn thêm chương hoặc đổi bộ đề.');return}
   if(cfg.n!=='all')p=p.slice(0,cfg.n);
-  ses={qs:p.map(q=>({id:q.id,ord:cfg.shuf&&!q.o.some(o=>NOSHUF.test(o))?shuffle([...q.o.keys()]):[...q.o.keys()]})),ans:p.map(()=>null),i:0,mode:cfg.mode,t0:Date.now(),lim:cfg.mode==='thi'?p.length*60:0,done:false};
+  ses={qs:p.map(q=>({id:q.id,ord:cfg.shuf&&!q.o.some(o=>NOSHUF.test(o))?(cfg.fresh?seedShuf([...q.o.keys()],q.id):shuffle([...q.o.keys()])):[...q.o.keys()]})),ans:p.map(()=>null),i:0,mode:cfg.mode,t0:Date.now(),lim:cfg.mode==='thi'?p.length*60:0,done:false};
   clearInterval(tick);if(ses.lim)tick=setInterval(timer,1000);
   showView('trac-nghiem');scrollTo(0,0);renderQ();saveSes();
 }
