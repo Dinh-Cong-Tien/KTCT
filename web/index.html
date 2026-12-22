@@ -205,6 +205,7 @@ p.lh{margin:14px 0 2px}.box .pts{margin:4px 0 4px}.box p.lh,.box>p{margin:6px 0}
 .lnk{background:none;border:0;color:var(--red);font:inherit;font-size:14px;font-weight:700;padding:6px 8px;cursor:pointer;min-height:36px}
 .tg{display:block;margin-top:14px;background:none;border:0;padding:6px 0;font:inherit;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer;min-height:40px;text-align:left}.tg.on{color:var(--red)}
 .resume{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;margin-top:18px;border-radius:14px;border:2px solid var(--red);background:var(--surf)}.resume .mini{display:block;margin-top:2px}
+.btg{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
 .ready{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:14px;background:var(--surf)}
 .ready b{display:block;font-size:20px;margin-bottom:2px}.btn.big{min-height:50px;padding:0 26px;font-size:17px}
 .qbar{height:6px;background:var(--surf);border-radius:6px;overflow:hidden;margin-bottom:18px}.qbar i{display:block;height:100%;background:var(--red);transition:width .25s}
@@ -389,7 +390,7 @@ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-
 <!-- ===== BÀI TẬP ===== -->
 <section class="view band" id="v-bai-tap" hidden><div class="wrap" style="max-width:880px">
 <h1>Bài tập tính toán</h1>
-<p class="lead">Toàn bộ bài trong file B2 và trong slide, xếp theo dạng. Tự làm ra nháp trước rồi mới mở lời giải.</p>
+<p class="lead">Toàn bộ bài trong file B2 và trong slide. Chọn một dạng ở dưới để chỉ xem dạng đó. Tự làm ra nháp trước rồi mới mở lời giải.</p>
 <div class="chips" id="btf" style="margin:18px 0 6px"></div>
 <div class="row" style="margin:12px 0"><button class="btn" id="openall">Mở tất cả lời giải</button><a class="btn" href="#cong-thuc">Xem bảng công thức</a></div>
 <div id="btlist"></div>
@@ -508,8 +509,9 @@ const BTG=[1,2,3,1,0,0,2,0,0,1,2,2,1,1,2,3,3,2,4,4,4,2,5];
 let btSel=-1;
 function renderBT(){
   $('#btf').innerHTML=`<button class="chip${btSel<0?' on':''}" data-g="-1">Tất cả (${BT.length})</button>`+GR.map((g,i)=>`<button class="chip${btSel===i?' on':''}" data-g="${i}">${esc(g)} (${BTG.filter(x=>x===i).length})</button>`).join('');
-  $('#btlist').innerHTML=GR.map((g,gi)=>{if(btSel>=0&&btSel!==gi)return'';const items=BT.map((b,i)=>({b,i})).filter(o=>(BTG[o.i]??1)===gi);if(!items.length)return'';
-    return `<h3 class="grp">${esc(g)}<span>${items.length} bài</span></h3>`+items.map(({b,i})=>`<div class="bt"><h4><span>Bài ${i+1}</span>${esc(b.t)}</h4><p>${esc(b.q)}</p><details><summary>Xem lời giải</summary><ol>${b.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><span class="ans">Đáp số: ${esc(b.a)}</span></details></div>`).join('')}).join('');
+  const card=(b,n,tag)=>`<div class="bt"><h4><span>Bài ${n}</span>${esc(b.t)}${tag?`<em class="btg">${esc(tag)}</em>`:''}</h4><p>${esc(b.q)}</p><details><summary>Xem lời giải</summary><ol>${b.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><span class="ans">Đáp số: ${esc(b.a)}</span></details></div>`;
+  if(btSel<0)$('#btlist').innerHTML=BT.map((b,i)=>card(b,i+1,GR[BTG[i]??1])).join('');
+  else{const items=BT.filter((b,i)=>(BTG[i]??1)===btSel);$('#btlist').innerHTML=`<h3 class="grp">${esc(GR[btSel])}<span>${items.length} bài</span></h3>`+items.map((b,k)=>card(b,k+1)).join('')}
   $('#openall').textContent='Mở tất cả lời giải';
 }
 $('#btf').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){btSel=+b.dataset.g;renderBT()}});
