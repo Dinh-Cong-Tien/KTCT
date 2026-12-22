@@ -566,7 +566,7 @@ function renderSetup(msg){
   ${msg?`<p class="fb n">${esc(msg)}</p>`:''}
   <div class="ready"><div><b>${p?'Sẵn sàng: '+take+' câu':'Chưa có câu nào'}</b><span class="mini">${p?`${srcName} · ${chTxt}${cfg.wrong?' · chỉ câu từng sai':cfg.flag?' · chỉ câu gắn cờ':cfg.fresh?' · chỉ câu chưa làm':''} · ${cfg.mode==='thi'?'Thi thử, '+take+' phút':'Luyện tập'}`:(cfg.chs.size?'Hãy chọn thêm chương hoặc đổi bộ đề.':'Hãy chọn ít nhất một chương ở bước 2.')}</span></div>
     <button class="btn pri big" id="go"${p?'':' disabled'}>Bắt đầu →</button></div>
-  <p class="mini" style="margin:12px 0 0">Phím tắt khi làm bài: 1–4 hoặc A–D để chọn đáp án, ← → để chuyển câu, F để gắn cờ câu cần làm lại.</p>
+  <p class="mini" style="margin:12px 0 0">Phím tắt khi làm bài: 1–4 để chọn đáp án, ← → để chuyển câu, F để gắn cờ câu cần làm lại.</p>
   ${h.length?`<p class="hist">Lần làm gần đây: ${h.map(x=>`${x.s}/${x.n} (${new Date(x.d).toLocaleDateString('vi-VN')})`).join(' · ')} <button class="lnk" id="clr">Xóa lịch sử</button></p>`:''}</div>`;
 }
 $('#quiz').addEventListener('click',e=>{
@@ -683,7 +683,7 @@ addEventListener('hashchange',route);route();
 addEventListener('keydown',e=>{
   if(e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
   const h=location.hash.slice(1);
-  if(h==='trac-nghiem'&&ses&&!ses.done){const k=e.key.toLowerCase(),idx='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
+  if(h==='trac-nghiem'&&ses&&!ses.done){const k=e.key.toLowerCase(),idx='1234'.indexOf(k);
     if(idx>=0){choose(ses.qs[ses.i].ord[idx]);e.preventDefault()}
     else if(k==='f'){toggleFlag(ses.qs[ses.i].id);renderQ()}else if(e.key==='ArrowRight'&&ses.i<ses.qs.length-1){ses.i++;renderQ();saveSes()}else if(e.key==='ArrowLeft'&&ses.i>0){ses.i--;renderQ();saveSes()}}
   else if(h==='the-nho'){const l=fcList().length;if(e.key===' '){fs.flip=!fs.flip;renderFlash();e.preventDefault()}else if(e.key==='ArrowRight'&&fs.i<l-1){fs.i++;fs.flip=false;renderFlash()}else if(e.key==='ArrowLeft'&&fs.i>0){fs.i--;fs.flip=false;renderFlash()}}
