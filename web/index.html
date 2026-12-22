@@ -232,6 +232,8 @@ p.lh{margin:14px 0 2px}.box .pts{margin:4px 0 4px}.box p.lh,.box>p{margin:6px 0}
 .dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .dots button{width:38px;height:38px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-size:13.5px;font-weight:600}
 .dots .a{background:var(--surf)}.dots .cur{border-color:var(--red);color:var(--red)}
+.dots .f{position:relative}.dots .f::after{content:'⚑';position:absolute;top:-7px;right:-5px;font-size:12px;color:var(--gold)}
+.flagb{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:700;color:var(--mute);cursor:pointer;white-space:nowrap}.flagb.on{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .dots .r{background:var(--okbg);border-color:var(--ok)}.dots .w{background:var(--nobg);border-color:var(--no)}
 .score{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .score .big{font-size:clamp(52px,8vw,80px);font-weight:800;line-height:1;color:var(--red)}
@@ -425,10 +427,12 @@ const NGV=QS.filter(q=>q.gv).length,NBK=QS.filter(q=>q.bk).length;
 const chName=c=>'Chương '+c;
 const byId=Object.fromEntries(QS.map(q=>[q.id,q]));
 const KEY='ktct-on-v1';
-let S={st:{},read:{},hist:[],fc:{}};
+let S={st:{},read:{},hist:[],fc:{},flag:{}};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const mark=(id,ok)=>{const s=S.st[id]||(S.st[id]={r:0,w:0,l:null});ok?s.r++:s.w++;s.l=ok?1:0};
+const flagIds=()=>QS.filter(q=>S.flag&&S.flag[q.id]).map(q=>q.id);
+const toggleFlag=id=>{S.flag=S.flag||{};if(S.flag[id])delete S.flag[id];else S.flag[id]=Date.now();save()};
 const wrongIds=()=>QS.filter(q=>S.st[q.id]&&S.st[q.id].l===0).map(q=>q.id);
 const newBtn=ch=>{const sv=loadSes();if(sv&&sv.qs.some(x=>byId[x.id].ch===ch))return `<button class="btn pri" data-quiz="${ch}" data-resume="1">Làm tiếp bài đang dở (đã làm ${sv.ans.filter(x=>x!=null).length}/${sv.qs.length})</button>`;const qs=QS.filter(q=>q.ch===ch),d=qs.filter(q=>S.st[q.id]).length,n=qs.length-d;return d&&n?`<button class="btn pri" data-quiz="${ch}" data-fresh="1">Làm tiếp ${n} câu chưa làm</button>`:''};
 const chOk=ch=>{const qs=QS.filter(q=>q.ch===ch);return [qs.filter(q=>S.st[q.id]&&S.st[q.id].r>0).length,qs.length]};
@@ -460,10 +464,10 @@ function renderHome(){
   $('#tools').innerHTML=[['#cong-thuc','Công thức','Toàn bộ công thức chương 2 – 3 và máy tính kiểm tra đáp số.','14'],['#bai-tap','Bài tập','Bài tính toán có lời giải từng bước, xếp theo dạng.',BT.length],['#trac-nghiem','Trắc nghiệm','Luyện tập hoặc thi thử có đồng hồ: '+NGV+' câu đề thầy cô, '+NBK+' câu bộ 689.',QS.length],['#the-nho','Thẻ nhớ','Lật thẻ để học thuộc khái niệm và từ khóa.',FC.length]]
     .map(t=>`<a class="tool" href="${t[0]}"><em>${t[3]}</em><b>${t[1]}</b><span>${t[2]}</span></a>`).join('');
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-quiz]');if(!b)return;if(b.dataset.resume){resumeSes();return}cfg.chs=new Set([+b.dataset.quiz]);cfg.src='all';cfg.wrong=false;cfg.fresh=!!b.dataset.fresh;if(ses&&!ses.done)saveSes();ses=null;clearInterval(tick);if(cfg.fresh){cfg.n='all';startQuiz();return}skipAuto=true;if(location.hash==='#trac-nghiem')route();else location.hash='trac-nghiem'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-quiz]');if(!b)return;if(b.dataset.resume){resumeSes();return}cfg.chs=new Set([+b.dataset.quiz]);cfg.src='all';cfg.wrong=false;cfg.fresh=!!b.dataset.fresh;cfg.flag=false;if(ses&&!ses.done)saveSes();ses=null;clearInterval(tick);if(cfg.fresh){cfg.n='all';startQuiz();return}skipAuto=true;if(location.hash==='#trac-nghiem')route();else location.hash='trac-nghiem'});
 let skipAuto=false;
-$('#quick').onclick=()=>{cfg.chs=new Set([2,3]);cfg.n=20;cfg.mode='thi';cfg.src='all';cfg.wrong=false;cfg.fresh=false;startQuiz()};
-$('#quickgv').onclick=()=>{cfg.chs=new Set([2,3,4,5,6]);cfg.n=40;cfg.mode='thi';cfg.src='gv';cfg.wrong=false;cfg.fresh=false;startQuiz()};
+$('#quick').onclick=()=>{cfg.chs=new Set([2,3]);cfg.n=20;cfg.mode='thi';cfg.src='all';cfg.wrong=false;cfg.fresh=false;cfg.flag=false;startQuiz()};
+$('#quickgv').onclick=()=>{cfg.chs=new Set([2,3,4,5,6]);cfg.n=40;cfg.mode='thi';cfg.src='gv';cfg.wrong=false;cfg.fresh=false;cfg.flag=false;startQuiz()};
 
 /* ---------- Lý thuyết ---------- */
 let spy=null,curCh=2;
@@ -519,7 +523,7 @@ $('#openall').onclick=e=>{const ds=$$('#btlist details'),open=!ds.every(d=>d.ope
 renderBT();
 
 /* ---------- Trắc nghiệm ---------- */
-const cfg={src:'all',chs:new Set([2,3]),n:20,mode:'luyen',wrong:false,fresh:false,shuf:true};
+const cfg={src:'all',chs:new Set([2,3]),n:20,mode:'luyen',wrong:false,fresh:false,flag:false,shuf:true};
 let ses=null,tick=null;
 const SKEY=KEY+'-ses';
 function saveSes(){try{if(ses&&!ses.done){const o=Object.assign({},ses,{el:Math.floor((Date.now()-ses.t0)/1000),cfg:Object.assign({},cfg,{chs:[...cfg.chs]})});localStorage.setItem(SKEY,JSON.stringify(o))}else localStorage.removeItem(SKEY)}catch(e){}}
@@ -530,14 +534,14 @@ addEventListener('pagehide',saveSes);document.addEventListener('visibilitychange
 const NOSHUF=/^(Cả |Tất cả|Không có|Cả hai|Các phương án|[a-d]\s*(và|,)\s*[a-d])/i;
 const SRCS=[['gv','Đề thầy cô','Đề thầy cô phát, sát đề thi nhất.',q=>q.gv],['bk','Bộ 689 câu','Bộ đề sưu tầm, đã lọc bỏ phần không học.',q=>q.bk],['tu','Câu tự soạn','Soạn từ slide, có giải thích chi tiết.',q=>!q.gv&&!q.bk],['all','Trộn tất cả','Lấy ngẫu nhiên từ cả ba bộ đề.',q=>true]];
 const inSrc=q=>SRCS.find(x=>x[0]===cfg.src)[3](q);
-function poolFor(){let p=QS.filter(q=>inSrc(q)&&cfg.chs.has(q.ch));if(cfg.wrong){const w=new Set(wrongIds());p=p.filter(q=>w.has(q.id))}else if(cfg.fresh)p=p.filter(q=>!S.st[q.id]);return p}
+function poolFor(){let p=QS.filter(q=>inSrc(q)&&cfg.chs.has(q.ch));if(cfg.wrong){const w=new Set(wrongIds());p=p.filter(q=>w.has(q.id))}else if(cfg.flag)p=p.filter(q=>S.flag&&S.flag[q.id]);else if(cfg.fresh)p=p.filter(q=>!S.st[q.id]);return p}
 function fixChs(fill){const has=c=>QS.some(q=>q.ch===c&&inSrc(q));[...cfg.chs].forEach(c=>{if(!has(c))cfg.chs.delete(c)});if(fill&&!cfg.chs.size)[2,3,4,5,6].forEach(c=>{if(has(c))cfg.chs.add(c)})}
 function renderSetup(msg){
   clearInterval(tick);fixChs();
   const p=poolFor().length,take=cfg.n==='all'?p:Math.min(p,cfg.n);
   const cnt=c=>QS.filter(q=>q.ch===c&&inSrc(q)).length;
   const nW=wrongIds().filter(id=>inSrc(byId[id])&&cfg.chs.has(byId[id].ch)).length;
-  const sel=QS.filter(q=>inSrc(q)&&cfg.chs.has(q.ch)),nD=sel.filter(q=>S.st[q.id]).length,nN=sel.length-nD;
+  const sel=QS.filter(q=>inSrc(q)&&cfg.chs.has(q.ch)),nD=sel.filter(q=>S.st[q.id]).length,nN=sel.length-nD,nF=sel.filter(q=>S.flag&&S.flag[q.id]).length;
   const srcs=SRCS.map(([k,t,d,f])=>`<button class="pick${cfg.src===k?' on':''}" data-src="${k}"><b>${t}</b><em>${QS.filter(f).length} câu</em><span>${d}</span></button>`).join('');
   const chs=[2,3,4,5,6].map(c=>{const n=cnt(c);return n?`<button class="chip${cfg.chs.has(c)?' on':''}" data-ch="${c}">Chương ${c} <small>${n}</small></button>`:''}).join('');
   const opt=(k,v,l)=>`<button class="chip${String(cfg[k])===String(v)?' on':''}" data-k="${k}" data-v="${v}">${l}</button>`;
@@ -549,6 +553,7 @@ function renderSetup(msg){
   <div class="qstep"><h3><i>1</i>Chọn bộ đề</h3><div class="picks">${srcs}</div></div>
   <div class="qstep"><h3><i>2</i>Chọn chương <span class="row" style="margin-left:auto"><button class="lnk" id="chall">Chọn hết</button><button class="lnk" id="chnone">Bỏ hết</button></span></h3>
     <div class="chips">${chs}</div>
+    ${nF||cfg.flag?`<button class="tg${cfg.flag?' on':''}" id="flagonly">${cfg.flag?'☑':'☐'} ⚑ Chỉ làm những câu đã gắn cờ (${nF} câu)</button>`:''}
     ${nD||cfg.fresh?`<button class="tg${cfg.fresh?' on':''}" id="fresh">${cfg.fresh?'☑':'☐'} Làm tiếp những câu chưa làm lần nào (còn ${nN} câu · đã làm ${nD})</button>`:''}
     ${nW||cfg.wrong?`<button class="tg${cfg.wrong?' on':''}" id="wrong">${cfg.wrong?'☑':'☐'} Chỉ làm lại những câu mình từng làm sai (${nW} câu)</button>`:''}</div>
   <div class="qstep"><h3><i>3</i>Chọn cách làm</h3>
@@ -559,9 +564,9 @@ function renderSetup(msg){
     <div class="frow" style="margin-top:14px"><b>Số câu</b><div class="chips">${opt('n',10,'10')}${opt('n',20,'20')}${opt('n',30,'30')}${opt('n',40,'40')}${opt('n','all','Tất cả')}</div></div>
     <button class="tg${cfg.shuf?' on':''}" id="shuf">${cfg.shuf?'☑':'☐'} Xáo trộn thứ tự đáp án A, B, C, D</button></div>
   ${msg?`<p class="fb n">${esc(msg)}</p>`:''}
-  <div class="ready"><div><b>${p?'Sẵn sàng: '+take+' câu':'Chưa có câu nào'}</b><span class="mini">${p?`${srcName} · ${chTxt}${cfg.wrong?' · chỉ câu từng sai':cfg.fresh?' · chỉ câu chưa làm':''} · ${cfg.mode==='thi'?'Thi thử, '+take+' phút':'Luyện tập'}`:(cfg.chs.size?'Hãy chọn thêm chương hoặc đổi bộ đề.':'Hãy chọn ít nhất một chương ở bước 2.')}</span></div>
+  <div class="ready"><div><b>${p?'Sẵn sàng: '+take+' câu':'Chưa có câu nào'}</b><span class="mini">${p?`${srcName} · ${chTxt}${cfg.wrong?' · chỉ câu từng sai':cfg.flag?' · chỉ câu gắn cờ':cfg.fresh?' · chỉ câu chưa làm':''} · ${cfg.mode==='thi'?'Thi thử, '+take+' phút':'Luyện tập'}`:(cfg.chs.size?'Hãy chọn thêm chương hoặc đổi bộ đề.':'Hãy chọn ít nhất một chương ở bước 2.')}</span></div>
     <button class="btn pri big" id="go"${p?'':' disabled'}>Bắt đầu →</button></div>
-  <p class="mini" style="margin:12px 0 0">Phím tắt khi làm bài: 1–4 hoặc A–D để chọn đáp án, ← → để chuyển câu.</p>
+  <p class="mini" style="margin:12px 0 0">Phím tắt khi làm bài: 1–4 hoặc A–D để chọn đáp án, ← → để chuyển câu, F để gắn cờ câu cần làm lại.</p>
   ${h.length?`<p class="hist">Lần làm gần đây: ${h.map(x=>`${x.s}/${x.n} (${new Date(x.d).toLocaleDateString('vi-VN')})`).join(' · ')} <button class="lnk" id="clr">Xóa lịch sử</button></p>`:''}</div>`;
 }
 $('#quiz').addEventListener('click',e=>{
@@ -569,8 +574,12 @@ $('#quiz').addEventListener('click',e=>{
   if(t.dataset.src){cfg.src=t.dataset.src;fixChs(1);renderSetup()}
   else if(t.id==='chall'){[2,3,4,5,6].forEach(c=>cfg.chs.add(c));fixChs();renderSetup()}
   else if(t.id==='chnone'){cfg.chs.clear();renderSetup()}
-  else if(t.id==='wrong'){cfg.wrong=!cfg.wrong;if(cfg.wrong)cfg.fresh=false;renderSetup()}
-  else if(t.id==='fresh'){cfg.fresh=!cfg.fresh;if(cfg.fresh)cfg.wrong=false;renderSetup()}
+  else if(t.id==='wrong'){cfg.wrong=!cfg.wrong;if(cfg.wrong)cfg.fresh=cfg.flag=false;renderSetup()}
+  else if(t.id==='fresh'){cfg.fresh=!cfg.fresh;if(cfg.fresh)cfg.wrong=cfg.flag=false;renderSetup()}
+  else if(t.id==='flagonly'){cfg.flag=!cfg.flag;if(cfg.flag)cfg.wrong=cfg.fresh=false;renderSetup()}
+  else if(t.id==='flag'){toggleFlag(ses.qs[ses.i].id);renderQ()}
+  else if(t.dataset.rf){toggleFlag(t.dataset.rf);const on=!!S.flag[t.dataset.rf];t.classList.toggle('on',on);t.textContent=on?'⚑ Đã gắn cờ':'⚑ Gắn cờ để làm lại'}
+  else if(t.id==='doflag'){cfg.flag=true;cfg.src='all';cfg.chs=new Set([2,3,4,5,6]);cfg.n='all';cfg.wrong=cfg.fresh=false;startQuiz()}
   else if(t.id==='shuf'){cfg.shuf=!cfg.shuf;renderSetup()}
   else if(t.dataset.ch){const c=+t.dataset.ch;cfg.chs.has(c)?cfg.chs.delete(c):cfg.chs.add(c);renderSetup()}
   else if(t.dataset.k){let v=t.dataset.v;if(t.dataset.k==='n'&&v!=='all')v=+v;if(t.dataset.k==='shuf')v=v==='true';cfg[t.dataset.k]=v;renderSetup()}
@@ -585,7 +594,7 @@ $('#quiz').addEventListener('click',e=>{
   else if(t.id==='next'){ses.i++;renderQ();saveSes()}
   else if(t.id==='submit')finish();
   else if(t.id==='again')startQuiz();
-  else if(t.id==='redo'){cfg.wrong=true;cfg.fresh=false;startQuiz()}
+  else if(t.id==='redo'){cfg.wrong=true;cfg.fresh=cfg.flag=false;startQuiz()}
   else if(t.id==='setup'){ses=null;cfg.wrong=false;renderSetup()}
 });
 function startQuiz(){
@@ -602,8 +611,8 @@ function renderQ(){
   const opts=it.ord.map((oi,k)=>{let c='opt';if(showAns){if(oi===q.a)c+=' right';else if(oi===a)c+=' wrong'}else if(a===oi)c+=' pick';
     return `<button class="${c}" data-o="${oi}"${showAns?' disabled':''}><span class="k">${L[k]}</span><span>${esc(q.o[oi])}</span></button>`}).join('');
   const n=s.qs.length,answered=s.ans.filter(x=>x!=null).length;
-  const dots=s.qs.map((x,j)=>{const aj=s.ans[j];let c='';if(aj!=null)c=s.mode==='luyen'?(aj===byId[x.id].a?'r':'w'):'a';return `<button class="${c}${j===s.i?' cur':''}" data-j="${j}" aria-label="Câu ${j+1}">${j+1}</button>`}).join('');
-  $('#quiz').innerHTML=`<div class="panel"><div class="qtop"><span><b style="color:var(--ink)">Câu ${s.i+1}/${n}</b> · ${chName(q.ch)}${q.gv?' · <span class="gvt">Đề thầy cô</span>':q.bk?' · <span class="gvt bk">Bộ 689 · câu '+q.id.slice(1)+'</span>':''} · ${s.mode==='luyen'?'Luyện tập':'Thi thử'} · đã làm ${answered}</span><span class="row">${s.lim?'<span class="timer" id="tm"></span>':''}<button class="lnk" id="tosetup" title="Bài đang làm vẫn được lưu, có thể làm tiếp sau">Làm đề khác</button></span></div>
+  const dots=s.qs.map((x,j)=>{const aj=s.ans[j];let c='';if(aj!=null)c=s.mode==='luyen'?(aj===byId[x.id].a?'r':'w'):'a';if(S.flag&&S.flag[x.id])c+=' f';return `<button class="${c}${j===s.i?' cur':''}" data-j="${j}" aria-label="Câu ${j+1}">${j+1}</button>`}).join('');
+  $('#quiz').innerHTML=`<div class="panel"><div class="qtop"><span><b style="color:var(--ink)">Câu ${s.i+1}/${n}</b> · ${chName(q.ch)}${q.gv?' · <span class="gvt">Đề thầy cô</span>':q.bk?' · <span class="gvt bk">Bộ 689 · câu '+q.id.slice(1)+'</span>':''} · ${s.mode==='luyen'?'Luyện tập':'Thi thử'} · đã làm ${answered}</span><span class="row">${s.lim?'<span class="timer" id="tm"></span>':''}<button class="flagb${S.flag&&S.flag[q.id]?' on':''}" id="flag" title="Gắn cờ để lưu câu này và làm lại sau (phím F)">${S.flag&&S.flag[q.id]?'⚑ Đã gắn cờ':'⚑ Gắn cờ'}</button><button class="lnk" id="tosetup" title="Bài đang làm vẫn được lưu, có thể làm tiếp sau">Làm đề khác</button></span></div>
   <div class="qbar"><i style="width:${answered/n*100}%"></i></div>
   <p class="qtext">${esc(q.q)}</p><div class="opts">${opts}</div>
   ${showAns?`<div class="fb ${a===q.a?'y':'n'}"><b>${a===q.a?'Chính xác!':'Chưa đúng — đáp án: '+L[it.ord.indexOf(q.a)]}</b><span class="fbw">Vì sao đúng:</span> ${esc(whyOk(q))}${q.chk?'<br><i class="mini">⚠ '+(q.bk?'Đáp án của bộ đề đáng ngờ hoặc theo giáo trình cũ.':'Đề gốc không có đáp án, đây là đáp án tự giải theo giáo trình.')+' Nên đối chiếu với thầy cô.</i>':''}${whyList(q,it.ord,a)}</div>`:''}
@@ -620,11 +629,11 @@ function finish(){
   const chs=[...new Set(s.qs.map(x=>byId[x.id].ch))].sort();
   const brk=chs.map(c=>{const js=s.qs.map((x,j)=>j).filter(j=>byId[s.qs[j].id].ch===c),ok=js.filter(j=>s.ans[j]===byId[s.qs[j].id].a).length;return `<div><span>${chName(c)}</span><div class="meter"><i style="width:${ok/js.length*100}%"></i></div><span>${ok}/${js.length}</span></div>`}).join('');
   const L='ABCD',wr=s.qs.map((x,j)=>({x,j})).filter(o=>s.ans[o.j]!==byId[o.x.id].a);
-  const rev=wr.map(({x,j})=>{const q=byId[x.id],a=s.ans[j];return `<div class="rev"><p><b>Câu ${j+1}.</b> ${esc(q.q)}</p><p style="color:var(--no)">Bạn chọn: ${a==null?'(bỏ trống)':L[x.ord.indexOf(a)]+'. '+esc(q.o[a])}</p><p style="color:var(--ok)"><b>Đáp án: ${L[x.ord.indexOf(q.a)]}. ${esc(q.o[q.a])}</b></p><p class="mini">${esc(whyOk(q))}${q.chk?' (Đáp án tự giải, cần đối chiếu.)':''}</p>${whyList(q,x.ord,a)}</div>`}).join('');
+  const rev=wr.map(({x,j})=>{const q=byId[x.id],a=s.ans[j];return `<div class="rev"><p><b>Câu ${j+1}.</b> ${esc(q.q)}</p><p style="color:var(--no)">Bạn chọn: ${a==null?'(bỏ trống)':L[x.ord.indexOf(a)]+'. '+esc(q.o[a])}</p><p style="color:var(--ok)"><b>Đáp án: ${L[x.ord.indexOf(q.a)]}. ${esc(q.o[q.a])}</b></p><p class="mini">${esc(whyOk(q))}${q.chk?' (Đáp án tự giải, cần đối chiếu.)':''}</p>${whyList(q,x.ord,a)}<button class="flagb${S.flag&&S.flag[q.id]?' on':''}" data-rf="${q.id}" style="margin-top:10px">${S.flag&&S.flag[q.id]?'⚑ Đã gắn cờ':'⚑ Gắn cờ để làm lại'}</button></div>`}).join('');
   const sc=Math.round(r/n*100)/10;
   $('#quiz').innerHTML=`<div class="panel"><div class="score"><div class="big">${r}/${n}</div><div><b style="font-size:20px">${sc>=8?'Rất tốt!':sc>=5?'Đạt — ôn lại câu sai để chắc hơn.':'Cần ôn thêm lý thuyết.'}</b><br><span class="mini">Quy ra thang 10: ${sc.toLocaleString('vi-VN')} điểm · thời gian ${Math.floor(sec/60)} phút ${sec%60} giây</span></div></div>
   <div class="brk">${brk}</div>
-  <div class="row"><button class="btn pri" id="again">Làm đề mới cùng cấu hình</button>${wr.length?'<button class="btn" id="redo">Ôn lại các câu sai</button>':''}<button class="btn" id="setup">Đổi cấu hình</button></div>
+  <div class="row"><button class="btn pri" id="again">Làm đề mới cùng cấu hình</button>${wr.length?'<button class="btn" id="redo">Ôn lại các câu sai</button>':''}${flagIds().length?`<button class="btn" id="doflag">⚑ Làm các câu đã gắn cờ (${flagIds().length})</button>`:''}<button class="btn" id="setup">Đổi cấu hình</button></div>
   ${wr.length?`<h3 style="margin-top:28px">Các câu làm sai (${wr.length})</h3>${rev}`:'<p class="fb y"><b>Không sai câu nào!</b>Thử tăng số câu hoặc chọn thêm chương.</p>'}</div>`;
 }
 
@@ -676,7 +685,7 @@ addEventListener('keydown',e=>{
   const h=location.hash.slice(1);
   if(h==='trac-nghiem'&&ses&&!ses.done){const k=e.key.toLowerCase(),idx='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
     if(idx>=0){choose(ses.qs[ses.i].ord[idx]);e.preventDefault()}
-    else if(e.key==='ArrowRight'&&ses.i<ses.qs.length-1){ses.i++;renderQ()}else if(e.key==='ArrowLeft'&&ses.i>0){ses.i--;renderQ()}}
+    else if(k==='f'){toggleFlag(ses.qs[ses.i].id);renderQ()}else if(e.key==='ArrowRight'&&ses.i<ses.qs.length-1){ses.i++;renderQ();saveSes()}else if(e.key==='ArrowLeft'&&ses.i>0){ses.i--;renderQ();saveSes()}}
   else if(h==='the-nho'){const l=fcList().length;if(e.key===' '){fs.flip=!fs.flip;renderFlash();e.preventDefault()}else if(e.key==='ArrowRight'&&fs.i<l-1){fs.i++;fs.flip=false;renderFlash()}else if(e.key==='ArrowLeft'&&fs.i>0){fs.i--;fs.flip=false;renderFlash()}}
 });
 }
